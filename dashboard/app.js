@@ -493,7 +493,7 @@ function setBalanceInputs() {
 
 function updateBalancePeriodLabel() {
   if (officialLimit) {
-    document.querySelector("#balance-period").textContent = `${officialLimit.period.start} — ${officialLimit.period.end} · rasmiy limit va real ET bir xil aprel–sentabr oylari`;
+    document.querySelector("#balance-period").textContent = `${officialLimit.period.start} — ${officialLimit.period.end} · rasmiy limit · barcha iste’molchilar`;
   } else if (districtBalance) {
     document.querySelector("#balance-period").textContent = `${districtBalance.period.start_date} — ${districtBalance.period.end_date} · ${fmtInt.format(districtBalance.period.days)} kun · ${fmtInt.format(districtBalance.field_totals.area_ha)} ga`;
   }

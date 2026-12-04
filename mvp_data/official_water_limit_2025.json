@@ -1,0 +1,45 @@
+{
+  "district": "Jarqo‘rg‘on tumani",
+  "period": {
+    "start": "2025-04-01",
+    "end": "2025-09-30",
+    "label": "2025-yil vegetatsiya davri · barcha iste’molchilar"
+  },
+  "total_limit_m3": 279900000,
+  "unit": "m3",
+  "monthly_limits": [
+    {
+      "month": "Aprel",
+      "limit_m3": 31500000
+    },
+    {
+      "month": "May",
+      "limit_m3": 36600000
+    },
+    {
+      "month": "Iyun",
+      "limit_m3": 53500000
+    },
+    {
+      "month": "Iyul",
+      "limit_m3": 64300000
+    },
+    {
+      "month": "Avgust",
+      "limit_m3": 50800000
+    },
+    {
+      "month": "Sentabr",
+      "limit_m3": 43000000
+    }
+  ],
+  "source": {
+    "type": "official_limit",
+    "provider": "Xalq deputatlari Jarqo‘rg‘on tumani Kengashi",
+    "document_id": "VII-7-60-8-112-K/25",
+    "document_url": "https://lex.uz/pdffile/7538612#page=36",
+    "annex": 3,
+    "note": "3-ilova, tuman jami (barcha iste’molchilar). E’lon qilingan jami 279,9 mln m³; bosma dekadalarni oylarga yig‘ganda 279,7 mln m³ chiqadi. Bu amalda o‘lchangan suv sarfi emas."
+  },
+  "data_status": "official_printed_total_and_dekad_sums"
+}
