@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroTahlil — Yer va suv tahlili</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317663b'/%3E%3Cpath d='M16 42C26 39 37 29 45 15c3 19-7 31-23 34M18 47c7-11 14-17 24-23' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./styles.css?v=20260730-orchard1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Asosiy menyu">
+        <div class="brand"><span class="brand-leaf" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M17 27C8 22 7 13 8 5c8 1 14 6 15 14-2-3-5-6-9-8 3 4 5 8 5 14m3-3c4-6 8-9 12-11-1 7-4 12-11 14"/></svg></span><span>AgroTahlil</span></div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard"><span><svg viewBox="0 0 24 24"><path d="M4 13h4v7H4zm6-9h4v16h-4zm6 5h4v11h-4M3 20h18"/></svg></span> Umumiy tahlil</button>
+          <button class="nav-item" data-view="map"><span><svg viewBox="0 0 24 24"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3zm5-3v15m8-12v15"/></svg></span> Dalalar xaritasi</button>
+        </nav>
+        <div class="sidebar-note executive-source-note">
+          <span class="eyebrow"><i></i> ANALITIKA MANBALARI</span>
+          <p>Lex.uz · GIS / Real ET<br />Open-Meteo · GDB</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SMART AGRICULTURE / QASHQADARYO</p>
+            <h1 id="page-title">Umumiy tahlil</h1>
+            <p class="page-subtitle" id="page-subtitle">Suv balansi, ekinlar, real ET, ob-havo va rahbariyat xulosasi</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="data-badge" id="data-status">Ma’lumot yuklanmoqda…</span>
+            <button class="icon-button" id="reset-view" title="Xarita ko‘rinishini tiklash" hidden>⌖</button>
+          </div>
+        </header>
+
+        <section class="view-panel premium-overview" id="dashboard-view">
+          <header class="district-toolbar">
+            <div class="executive-title"><span class="executive-kicker">SUV VA YER RESURSLARI · ANALITIKA MARKAZI</span><div class="district-selector"><strong>Jarqo‘rg‘on tumani</strong><span>Surxondaryo viloyati</span></div></div>
+            <div class="dashboard-actions"><span class="period-selector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v3m14-3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12H4V7a1 1 0 0 1 1-1Z"/></svg><span id="premium-period">Jarqo‘rg‘on · manba davrlari turlicha</span></span><button class="report-button" id="download-report" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg><span>Hisobotni yuklash</span></button></div>
+          </header>
+
+          <section class="concept-kpi-grid" aria-label="Tuman asosiy ko‘rsatkichlari">
+            <article class="concept-kpi"><span class="concept-kpi-icon water"><svg viewBox="0 0 32 32"><path d="M16 3S7 14 7 20a9 9 0 0 0 18 0C25 14 16 3 16 3Z"/><path d="M11 21a5 5 0 0 0 5 4"/></svg></span><div><p><strong id="premium-limit">—</strong><b>mln m³</b></p><span>Rasmiy suv limiti</span><small>JARQO‘RG‘ON LIMITI BERILMAGAN</small></div></article>
+            <article class="concept-kpi"><span class="concept-kpi-icon et"><svg viewBox="0 0 32 32"><path d="M16 3S8 13 8 19a8 8 0 0 0 16 0C24 13 16 3 16 3Z"/><path d="M5 27h22M9 23h14"/></svg></span><div><p><strong id="premium-real-et">—</strong><b>mln m³</b></p><span>Real evapotranspiratsiya</span><small id="premium-et-note">GIS ET · FAZOVIY MOSLIK</small></div></article>
+            <article class="concept-kpi"><span class="concept-kpi-icon gauge"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5v11h11"/></svg></span><div><p><strong id="premium-fulfillment">—</strong><b>%</b></p><span>Limitga nisbatan Real ET</span><small class="positive" id="premium-saving">MA’LUMOT BERILMAGAN</small></div></article>
+            <article class="concept-kpi"><span class="concept-kpi-icon field"><svg viewBox="0 0 32 32"><path d="M4 25c7-7 17-8 24-5M4 19c6-5 15-7 24-4M7 28c5-5 12-7 21-5M16 14V5m0 5c-4 0-6-2-7-5 4 0 6 2 7 5Zm0-2c4 0 6-2 7-5-4 0-6 2-7 5Z"/></svg></span><div><p><strong id="premium-area">—</strong><b>ga</b></p><span>Jami tahlil maydoni</span><small class="positive" id="premium-fields">GDB · — DALA</small></div></article>
+          </section>
+
+          <section class="concept-main-grid">
+            <article class="concept-card recommendation-primary-card">
+              <div class="concept-card-head"><div><span class="section-index">01 · OPTIMAL JOYLASHTIRISH</span><h2>Ekin tavsiyasi</h2></div><span>Hududiy tahlil natijasi</span></div>
+              <div class="recommendation-layout"><div class="recommendation-summary"><strong id="district-recommendation-area">—</strong><span>ga: doimiy bog‘ + 6 xil ekin</span><p id="district-recommendation-note">Mahalliy limit va normativ berilmagan.</p></div><div class="recommendation-bars" id="district-recommendation-bars"></div></div>
+              <div class="assignment-status"><div><span>Ekin kiritilganlik holati</span><strong id="district-assignment-label">0 / — dala</strong></div><div class="assignment-track"><i id="district-assignment-bar"></i></div><small id="district-assignment-note">Ekinlar boshlang‘ich holatda kiritilmagan; tavsiya xaritada qo‘llangach yangilanadi.</small></div>
+            </article>
+
+            <article class="concept-card concept-weather" id="premium-weather">
+              <div class="concept-card-head"><div><span class="section-index">02 · METEOROLOGIK KONTEKST</span><h2>7 kunlik ob-havo</h2></div><div class="weather-live-pill"><i></i> OPEN-METEO</div></div>
+              <div class="forecast-grid" id="premium-forecast"><div class="chart-loading">Open-Meteo yuklanmoqda…</div></div>
+              <div class="weather-summary" id="premium-weather-summary"></div>
+              <div class="weather-live-source" id="premium-weather-source">Open-Meteo</div>
+            </article>
+          </section>
+
+          <section class="concept-bottom-grid">
+            <article class="concept-card concept-small-card">
+              <div class="concept-card-head"><div><span class="section-index">03 · YER RESURSLARI</span><h2>Manbadagi ekinlar <small>yili ko‘rsatilmagan</small></h2></div></div>
+              <div class="crop-donut-layout" id="premium-crop-distribution"><div class="chart-loading">Hisoblanmoqda…</div></div>
+              <div class="concept-card-foot quiet-foot"><strong id="premium-crop-count">—</strong><span>SHP boshlang‘ich qatlam</span></div>
+            </article>
+            <article class="concept-card concept-small-card">
+              <div class="concept-card-head"><div><span class="section-index">04 · SUV ISTE’MOLI</span><h2>Real ET <small>oylik dinamikasi</small></h2></div><span>mln m³</span></div>
+              <div class="monthly-et-chart" id="premium-monthly-et"><div class="chart-loading">Real ET ma’lumoti berilmagan</div></div>
+              <div class="concept-total" id="premium-et-total">Jami: —</div>
+            </article>
+            <article class="concept-card concept-small-card" hidden aria-hidden="true">
+              <div class="concept-card-head"><h2>Ma’lumotlar sifati</h2></div>
+              <div class="quality-concept-layout"><div class="quality-concept-donut" id="premium-quality-ring"><strong id="premium-quality-score">—</strong><small>hisoblanmoqda</small></div><div class="quality-metric-list" id="premium-quality-list"></div></div>
+              <div class="concept-card-foot"><span id="premium-quality-note">5 mezonli yig‘ma baho</span><span>Batafsil →</span></div>
+            </article>
+            <article class="concept-card concept-small-card management-card" hidden aria-hidden="true">
+              <div class="concept-card-head"><h2>Rahbariyat uchun xulosa</h2></div>
+              <div class="management-list" id="premium-management-summary"><div class="chart-loading">Xulosa tayyorlanmoqda…</div></div>
+              <div class="concept-card-foot"><span>Formula asosidagi natijalar</span><span>Tavsiya etilgan choralar →</span></div>
+            </article>
+          </section>
+
+          <section class="district-intelligence" aria-label="Tuman kesimidagi kengaytirilgan tahlil">
+            <header class="intelligence-heading">
+              <div><span class="executive-kicker">TUMAN KESIMIDAGI KENGAYTIRILGAN TAHLIL</span></div>
+              <span class="intelligence-source" id="district-intelligence-status"><i></i> SHP · QUDUQLAR: 2024-YIL OKTABR</span>
+            </header>
+            <div class="intelligence-grid">
+              <article class="concept-card intelligence-card soil-score-card">
+                <div class="concept-card-head"><div><span class="section-index">05 · TUPROQ SIFATI</span><h2>Bonitet va dala o‘lchami</h2></div><span>3 390 tuproq poligoni</span></div>
+                <div class="bonitet-overview">
+                  <div class="bonitet-ring"><span id="district-bonitet-average">—</span><small>o‘rtacha ball</small></div>
+                  <div class="bonitet-range"><div><span>Eng past</span><strong id="district-bonitet-min">—</strong><small>ball</small></div><div><span>Eng baland</span><strong id="district-bonitet-max">—</strong><small>ball</small></div></div>
+                </div>
+                <div class="field-size-strip"><div><span>Eng kichik dala</span><strong id="district-field-min">—</strong></div><div><span>Median dala</span><strong id="district-field-median">—</strong></div><div><span>Eng katta dala</span><strong id="district-field-max">—</strong></div></div>
+                <p class="analytics-note" id="district-bonitet-note">Tuproq boniteti maydon bo‘yicha vaznlanmoqda…</p>
+              </article>
+
+              <article class="concept-card intelligence-card soil-profile-card">
+                <div class="concept-card-head"><div><span class="section-index">06 · TUPROQ PROFILI</span><h2>Mexanik tarkib</h2></div><span>maydon ulushi</span></div>
+                <div class="soil-depth-list" id="district-soil-profile"><div class="chart-loading">Tuproq qatlamlari hisoblanmoqda…</div></div>
+                <div class="texture-key" id="district-texture-key"></div>
+              </article>
+
+              <article class="concept-card intelligence-card hydro-card">
+                <div class="concept-card-head"><div><span class="section-index">07 · GIDROGEOLOGIYA</span><h2>Sizot suvi va GMR</h2></div><span>2024-yil oktabr</span></div>
+                <div class="groundwater-hero"><div><span>O‘rtacha sizot chuqurligi</span><strong id="district-groundwater-average">—</strong><small>mm · yer yuzasidan</small></div><div class="groundwater-range"><span id="district-groundwater-min">—</span><i></i><span id="district-groundwater-max">—</span></div></div>
+                <div class="groundwater-bands" id="district-groundwater-bands"></div>
+                <div class="gmr-heading"><div><strong>Gidromodul rayonlashtirish kartasi</strong><span id="district-gmr-note">—</span></div></div>
+                <div class="gmr-distribution" id="district-gmr-distribution"></div>
+              </article>
+
+              <article class="concept-card intelligence-card water-balance-visual intelligence-water-card">
+                <div class="concept-card-head"><div><span class="section-index">08 · SUV RESURSLARI</span><h2>Suv balansi</h2></div><span>mln m³</span></div>
+                <div class="concept-legend"><span><i class="dash"></i>Rasmiy suv limiti</span><span><i class="line"></i>ET (Real)</span><span><i class="rain"></i>Yog‘ingarchilik</span><span><i class="ground"></i>Sizot suvlari oqimi</span><span><i class="loss"></i>Boshqa yo‘qotishlar</span></div>
+                <div class="concept-water-chart" id="premium-water-chart"><div class="chart-loading">Suv balansi hisoblanmoqda…</div></div>
+              </article>
+
+              <article class="concept-card intelligence-card infrastructure-card">
+                <div class="concept-card-head"><div><span class="section-index">09 · TAHLIL QAMROVI</span><h2>Yer va suv infratuzilmasi</h2></div><span>GDB</span></div>
+                <div class="infrastructure-total"><strong id="district-land-area">—</strong><span>ga jami ekin yeri</span><small id="district-field-count">— ta mantiqiy dala</small></div>
+                <div class="infrastructure-metrics"><div><span>Kanallar</span><strong id="district-canal-count">—</strong><small id="district-canal-length">— km</small></div><div><span>Zovurlar</span><strong id="district-drain-count">—</strong><small id="district-drain-length">— km</small></div><div><span>Sizot kuzatuvi</span><strong id="district-station-count">—</strong><small>monitoring nuqtasi</small></div></div>
+                <p class="analytics-note">Uzunliklar GDBdagi loyiha qamrovi bo‘yicha hisoblangan; zovurlar sug‘orish suvi bermaydi, sizot suvini chiqaradi.</p>
+              </article>
+            </div>
+          </section>
+
+          <details class="concept-methodology" hidden aria-hidden="true">
+            <summary>Hisoblash metodikasi va ssenariy qiymatlari</summary>
+            <div class="methodology-copy"><p>Quyidagi texnik bloklarda rasmiy limit, berilgan va ishlatilgan suv, real ET, samarali yog‘in hamda sizot suvi formulalari batafsil ko‘rsatiladi.</p></div>
+          </details>
+        </section>
+
+        <section class="view-panel" id="dashboard-legacy" hidden aria-hidden="true">
+          <section class="kpi-grid overview-kpis" aria-label="Asosiy ko‘rsatkichlar">
+            <article class="kpi-card"><div class="kpi-icon green">▦</div><div><span class="kpi-label">Tahlil qamrovi</span><strong id="kpi-features">—</strong><small id="kpi-fields">— dala</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon earth">◫</div><div><span class="kpi-label">Umumiy maydon</span><strong id="kpi-area">—</strong><small>gektar</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon blue">◒</div><div><span class="kpi-label">Mavsumiy suv rejasi</span><strong id="kpi-water">—</strong><small id="kpi-norm">— m³/ga o‘rtacha</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon amber">!</div><div><span class="kpi-label">Tasdiqlash talab etiladi</span><strong id="kpi-review">—</strong><small>taxminiy hisoblangan poligon</small></div></article>
+          </section>
+
+          <section class="analytics-grid overview-primary">
+            <article class="card chart-card chart-wide">
+              <div class="card-heading"><div><span class="eyebrow">SUV TALABI</span><h2>Ekinlar kesimida</h2></div><span class="chart-unit">mln m³</span></div>
+              <div class="bar-list" id="crop-bars"></div>
+            </article>
+            <article class="card chart-card">
+              <div class="card-heading"><div><span class="eyebrow">MA’LUMOT ISHONCHLILIGI</span><h2>Hisob manbasi</h2></div></div>
+              <div class="donut-layout"><div class="donut" id="quality-donut"><strong id="quality-percent">—</strong><small>manba asosida</small></div><div class="legend-list" id="quality-legend"></div></div>
+            </article>
+          </section>
+
+          <section class="weather-card card overview-weather" id="weather">
+            <div class="weather-heading">
+              <div><span class="eyebrow">JONLI OB-HAVO / OPEN-METEO</span><h2>Hududiy ob-havo konteksti</h2><p>Jarqo‘rg‘on dala qamrovining markaziy nuqtasi: 37.5532, 67.44876</p></div>
+              <span class="weather-source" id="weather-source">Ma’lumot yuklanmoqda…</span>
+            </div>
+            <div class="weather-metrics">
+              <div><span>Hozirgi harorat</span><strong id="weather-temp">—</strong><small id="weather-observed-at">—</small></div>
+              <div><span>Yog‘in, 7 kun</span><strong id="weather-rain">—</strong><small>Open-Meteo prognozi</small></div>
+              <div><span>ET0, 7 kun</span><strong id="weather-et0">—</strong><small>FAO-56 reference ET0</small></div>
+              <div><span>Iqlim defitsiti</span><strong id="weather-deficit">—</strong><small>ET0 − yog‘in</small></div>
+              <div><span>Tuproq namligi</span><strong id="weather-soil">—</strong><small>3–9 sm model bahosi</small></div>
+              <div><span>Shamol</span><strong id="weather-wind">—</strong><small>10 m balandlikda</small></div>
+            </div>
+            <p class="weather-disclaimer">Ob-havo Open-Meteo API’dan olinadi. Suv normasi, ekin koeffitsiyenti va sizot suvi ta’siri hisoblangan yoki taxminiy qiymat sifatida alohida ko‘rsatiladi.</p>
+          </section>
+
+          <section class="analytics-grid lower-grid overview-secondary">
+            <article class="card chart-card">
+              <div class="card-heading"><div><span class="eyebrow">GMR TUZILMASI</span><h2>Guruhlar bo‘yicha suv</h2></div></div>
+              <div class="simple-bars" id="gmr-bars"></div>
+            </article>
+            <article class="card chart-card chart-wide">
+              <div class="card-heading"><div><span class="eyebrow">HISOB TARKIBI</span><h2>Manba va taxminiy suv hajmi</h2></div></div>
+              <div class="composition" id="water-composition"></div>
+            </article>
+          </section>
+
+          <section class="card executive-summary">
+            <div class="card-heading"><div><span class="eyebrow">RAHBARIYAT UCHUN XULOSA</span><h2>Bugungi asosiy signallar</h2><p>Eng muhim natijalar bir qarashda; batafsil metodika pastda ochiladi.</p></div><span class="conclusion-count">4 signal</span></div>
+            <div class="executive-grid" id="executive-conclusions"></div>
+          </section>
+
+          <details class="card conclusions-card">
+            <summary class="conclusions-summary"><span><span class="eyebrow">BATAFSIL AVTOMATIK TAHLIL</span><strong>Formula asosidagi 20 ta xulosa</strong><small>Har bir natijaning hisobi va tekshiruv qoidasi</small></span><span class="conclusion-count">20 xulosani ochish</span></summary>
+            <div class="conclusion-grid" id="conclusion-grid"></div>
+          </details>
+
+        <section class="dashboard-water-section" id="water-balance-view">
+          <section class="balance-hero card">
+            <div>
+              <span class="eyebrow">TUMAN MIQYOSIDAGI SUV HISOBI</span>
+              <h2 id="balance-district">Jarqo‘rg‘on tumani</h2>
+              <p id="balance-period">Davr yuklanmoqda…</p>
+            </div>
+            <div class="balance-badges"><span id="balance-et-badge">Real ET ma’lumoti berilmagan</span><span id="balance-limit-status" class="estimated">Limit yuklanmoqda…</span></div>
+          </section>
+
+          <details class="balance-settings card">
+            <summary><span><span class="eyebrow">SSENARIY SOZLAMALARI</span><strong>Limit va amaldagi suv qiymatlarini o‘zgartirish</strong></span><span>Sozlamalarni ochish</span></summary>
+          <section class="balance-input-card">
+            <div class="card-heading"><div><span class="eyebrow">KIRISH QIYMATLARI</span><h2>Limit va amaldagi suvni kiriting</h2><p>Jarqo‘rg‘on uchun rasmiy suv limiti va suv o‘lchovlari berilmagan.</p></div></div>
+            <div class="balance-inputs">
+              <label><span>Umumiy suv limiti</span><input id="input-water-limit" type="number" min="0" step="0.1" /><small id="limit-input-source">mln m³ · rasmiy ma’lumot berilmagan</small></label>
+              <label><span>Amalda berilgan suv</span><input id="input-water-supplied" type="number" min="0" step="0.1" /><small>mln m³ · hozir limitning 88% taxmini</small></label>
+              <label><span>Dalalarda ishlatilgan suv</span><input id="input-water-used" type="number" min="0" step="0.1" /><small>mln m³ · hozir berilgan suvning 82% taxmini</small></label>
+              <button id="balance-reset" class="balance-reset" type="button">Boshlang‘ich qiymatni tiklash</button>
+            </div>
+          </section>
+          </details>
+
+          <section class="card official-limit-card" id="official-limit-card" hidden>
+            <div class="card-heading"><div><span class="eyebrow">RASMIY SUV LIMITI</span><h2 id="official-limit-title">—</h2><p id="official-limit-note">—</p></div><strong class="official-total" id="official-limit-total">—</strong></div>
+            <div class="official-months" id="official-limit-months"></div>
+          </section>
+
+          <section class="kpi-grid balance-kpis">
+            <article class="kpi-card"><div class="kpi-icon blue">L</div><div><span class="kpi-label">Umumiy limit</span><strong id="balance-limit">—</strong><small>mln m³</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon earth">B</div><div><span class="kpi-label">Amalda berilgan</span><strong id="balance-supplied">—</strong><small id="balance-supply-share">—</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon green">I</div><div><span class="kpi-label">Dalalarda ishlatilgan</span><strong id="balance-used">—</strong><small id="balance-use-share">—</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon amber">ET</div><div><span class="kpi-label">ET bo‘yicha sarflangan</span><strong id="balance-actual-et">—</strong><small id="balance-et-source">ma’lumot yuklanmoqda…</small></div></article>
+          </section>
+
+          <section class="balance-grid">
+            <article class="card balance-chart-card">
+              <div class="card-heading"><div><span class="eyebrow">SUV OQIMI</span><h2>Limitdan evapotranspiratsiyagacha</h2></div><span class="chart-unit">mln m³</span></div>
+              <div class="balance-flow" id="balance-flow"></div>
+            </article>
+            <article class="card balance-chart-card">
+              <div class="card-heading"><div><span class="eyebrow">TABIIY MANBALAR VA YO‘QOTISH</span><h2>Suv balansi tarkibi</h2></div></div>
+              <div class="balance-facts">
+                <div><span>Tarmoq va dala yo‘qotishi</span><strong id="balance-loss">—</strong><small>berilgan − ishlatilgan</small></div>
+                <div><span>Samarali yog‘in</span><strong id="balance-rain">—</strong><small>Open-Meteo yog‘in × 80%</small></div>
+                <div><span>Sizot suvi hissasi</span><strong id="balance-groundwater">—</strong><small>GMR bo‘yicha taxmin</small></div>
+                <div><span>Suv defitsiti</span><strong id="balance-deficit">—</strong><small>ET talabi − mavjud suv</small></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="balance-grid balance-lower">
+            <article class="card balance-chart-card">
+              <div class="card-heading"><div><span class="eyebrow">REAL ET OYLAR KESIMIDA</span><h2>Aprel–sentabr evapotranspiratsiya</h2></div></div>
+              <div class="simple-bars" id="balance-crop-et"></div>
+            </article>
+            <article class="card balance-formula-card">
+              <span class="eyebrow">HISOBLASH MANTIG‘I</span>
+              <h2 id="balance-conclusion">—</h2>
+              <div class="balance-equation" id="balance-equation">—</div>
+              <ul>
+                <li>Real ET — dala poligonlari bilan fazoviy moslashtirilgan oylik qiymat.</li>
+                <li>Yog‘in — rasmiy limit davriga teng Open-Meteo tarixiy ma’lumoti.</li>
+                <li>Sizot hissasi — GMR guruhi bo‘yicha taxmin.</li>
+                <li>Limit, berilgan va ishlatilgan suv rasmiy ma’lumot bilan almashtiriladi.</li>
+              </ul>
+              <p class="balance-warning" id="balance-excluded">—</p>
+            </article>
+          </section>
+        </section>
+        </section>
+
+        <section class="view-panel" id="map-view" hidden>
+          <section class="workspace">
+            <div class="map-column">
+              <div class="map-card card">
+              <div class="card-heading">
+                <div><span class="eyebrow">INTERAKTIV XARITA</span><h2>Dalalar holati</h2></div>
+                <div class="legend" id="map-legend"><span><i class="legend-dot" style="background:#809087"></i> Ekin kiritilmagan</span></div>
+              </div>
+              <div class="map-toolbar">
+                <div class="field-search-control"><label for="quick-field-search">Dala qidirish</label><div><input id="quick-field-search" type="search" placeholder="field_id kiriting" autocomplete="off" /><button id="quick-field-find" type="button" title="Dalani topish">⌕</button></div><small id="manual-crop-selected-field">Avval xaritadan dalani tanlang</small></div>
+                <label class="crop-assign-select"><span>Ekin</span><select id="manual-crop-select" aria-label="Tanlangan dala ekini" disabled><option value="">Bo‘sh — ekin kiritilmagan</option><option value="cotton">Paxta</option><option value="alfalfa">Beda</option><option value="maize">Makkajo‘xori</option><option value="vegetables">Sabzavot</option><option value="melons">Poliz</option><option value="winter_grain">Bug‘doy</option></select></label>
+                <label class="recommend-filter-select"><span>Tavsiya ekini</span><select id="recommend-crop-filter" aria-label="Tavsiya uchun ekin"><option value="">Barcha ekinlar</option><option value="cotton">Faqat paxta</option><option value="alfalfa">Faqat beda</option><option value="maize">Faqat makkajo‘xori</option><option value="vegetables">Faqat sabzavot</option><option value="melons">Faqat poliz</option><option value="winter_grain">Faqat bug‘doy</option></select></label>
+                <button class="recommend-button" id="recommend-crops" type="button" disabled><span id="recommend-crops-icon">✦</span><b id="recommend-crops-label">Tavsiya</b><small id="recommend-crops-note">Ma’lumotlar yuklanmoqda</small></button>
+                <button class="toolbar-split-button" id="toolbar-start-split" type="button" disabled><span>1</span> Dalani split qilish<small>2 nuqta bilan kesish</small></button>
+              </div>
+              <div class="map-wrap"><div id="map"></div><div class="map-loading" id="map-loading"><div class="spinner"></div><p>Dala geometriyasi yuklanmoqda…</p></div><div class="map-hint" id="map-hint">Poligon ustiga bosing — dala pasporti ochiladi</div></div>
+              </div>
+
+              <section class="route-report card" id="route-report">
+                <div class="card-heading compact"><div><span class="eyebrow">TANLANGAN DALA SUV YO‘LI</span><h2 id="route-report-title">Dalani tanlang</h2><p id="route-report-subtitle">Bosh manba, oraliq tarmoq tugunlari, yakuniy quloq va dalaga hisobiy borgan suv shu yerda ko‘rinadi.</p></div></div>
+                <div class="route-report-empty" id="route-report-empty">Xaritadan poligon tanlang — line chart shu yerda ochiladi.</div>
+                <div id="route-report-data" hidden>
+                  <div class="route-metrics" id="route-metrics"></div>
+                  <div class="route-explanation" id="route-explanation"></div>
+                  <div class="route-chart-legend"><span><i class="limit-line"></i> Manbada dala uchun ajratilgan suv</span><span><i class="delivery-line"></i> Har tarmoq o‘tishidan keyin qolgan suv</span><span><i class="loss-area"></i> Hisobiy tarmoq yo‘qotishi</span></div>
+                  <div class="route-chart" id="route-chart"></div>
+                  <div class="route-stage-list" id="route-stage-list"></div>
+                  <p class="route-disclaimer"><strong>Muhim:</strong> suv hajmi o‘lchagichdan kelgan fakt emas. U rasmiy tuman limiti, dala talabi va har bir tarmoq bo‘g‘iniga 1,5% yo‘qotish ssenariysi asosida hisoblangan. Fizik dala kirish darvozasi ma’lumoti kelganda natija real o‘lchov bilan almashtiriladi.</p>
+                </div>
+              </section>
+            </div>
+
+            <aside class="detail-panel card" aria-live="polite">
+              <div class="card-heading compact"><div><span class="eyebrow">DALA PASPORTI</span><h2 id="field-title">Dalani tanlang</h2></div><span class="status-pill neutral" id="field-status">Kutilmoqda</span></div>
+              <div class="empty-state" id="field-empty"><div class="empty-icon">◇</div><h3>Xaritadan poligon tanlang</h3><p>Ekin, GMR, sug‘orish normasi, formula va dala xulosasi shu yerda ko‘rinadi.</p></div>
+              <div id="field-details" hidden>
+                <div class="field-score-row"><div class="soil-profile-ring" id="field-tm-ring"><span id="field-tm-score">—</span><small>Tm mosligi</small></div><div><span class="field-meta-label">UCH QATLAMLI TUPROQ PROFILI</span><strong id="field-soil-dominant">—</strong><p id="field-soil-profile-summary">—</p></div></div>
+                <dl class="facts-grid"><div><dt>Ekin</dt><dd id="field-crop">—</dd></div><div><dt>Maydon</dt><dd id="field-area">—</dd></div><div><dt>GMR</dt><dd id="field-gmr">—</dd></div><div><dt>Tuproq boniteti</dt><dd id="field-bonitet">—</dd></div></dl>
+                <section class="soil-composition-card"><div class="section-label-row"><span class="eyebrow">DALA ICHIDAGI TUPROQ VA GMR QISMLARI</span><span class="mini-status" id="field-source-parts">—</span></div><div class="soil-component-list" id="field-soil-components"></div></section>
+                <section class="water-plan"><div class="section-label-row"><span class="eyebrow">MAVSUMIY SUV REJASI</span><span id="field-norm-status" class="mini-status">—</span></div><strong class="water-total" id="field-water">—</strong><span class="water-unit">m³ mavsum uchun</span><div class="water-breakdown"><div><span>Norma</span><strong id="field-norm">—</strong></div><div><span>Sug‘orishlar</span><strong id="field-count">—</strong></div><div><span>Muddat</span><strong id="field-window">—</strong></div></div><code class="formula-line" id="field-season-formula">—</code></section>
+                <section class="delivery-plan" id="field-delivery-plan" hidden>
+                  <div class="section-label-row"><span class="eyebrow">KANAL ORQALI SUV YETKAZISH HISOBI</span><span class="mini-status">Ssenariy</span></div>
+                  <p class="delivery-route" id="field-delivery-route">—</p>
+                  <div class="water-breakdown"><div><span>Rasmiy limitdan ulush</span><strong id="field-source-share">—</strong></div><div><span>Yo‘l yo‘qotishi</span><strong id="field-route-loss">—</strong></div><div><span>Yakuniy quloqdan dalaga</span><strong id="field-delivery-water">—</strong></div></div>
+                  <code class="formula-line" id="field-delivery-formula">—</code>
+                  <p class="delivery-note" id="field-delivery-note">—</p>
+                </section>
+                <section class="field-analysis"><span class="eyebrow" id="field-et-heading">REAL ET — MART–OKTABR</span><div class="field-analysis-value"><strong id="field-seven-day-water">—</strong><span>m³</span></div><code class="formula-line" id="field-weather-formula">—</code><p id="field-conclusion">—</p></section>
+                <section class="field-water-status">
+                  <div class="section-label-row"><span class="eyebrow">DALA SUV HOLATI</span><span class="water-state" id="field-water-state">—</span></div>
+                  <div class="water-coverage"><strong id="field-water-coverage">—</strong><span>hisobiy ta’minlanganlik</span></div>
+                  <div class="water-status-bar"><div id="field-water-bar"></div></div>
+                  <p id="field-water-reason">—</p>
+                </section>
+                <section class="soil-weather-card">
+                  <span class="eyebrow">TUPROQ VA OB-HAVO TA’SIRI</span>
+                  <div class="soil-score-row"><strong id="field-soil-score">—</strong><div><span id="field-soil-state">—</span><small id="field-texture">—</small></div></div>
+                  <p id="field-soil-note">—</p>
+                </section>
+                <section class="split-tool" hidden>
+                  <div class="section-label-row"><div><span class="eyebrow">DALA SPLIT SSENARIYSI</span><h3>Dalani mustaqil qismlarga ajratish</h3></div><button class="split-primary" id="start-split" type="button">Split boshlash</button></div>
+                  <p class="split-intro">Xaritada kesish chizig‘ining ikki nuqtasini belgilang. Har yangi qism alohida ID, ekin va suv hisobiga ega bo‘ladi.</p>
+                  <div class="split-panel" id="split-panel" hidden>
+                    <div class="split-message" id="split-message">Birinchi nuqtani xaritada belgilang.</div>
+                    <div class="split-editors" id="split-editors" hidden></div>
+                    <div class="split-actions"><button id="export-split" type="button" hidden>GeoJSON yuklab olish</button><button id="cancel-split" type="button">Bekor qilish</button></div>
+                  </div>
+                </section>
+              </div>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./app.js?v=20260730-result1"></script>
+  </body>
+</html>
