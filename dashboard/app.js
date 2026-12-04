@@ -211,9 +211,9 @@ function renderPremiumMonthlyEt() {
   const rows = Object.entries(values).map(([month, value]) => ({ month, label: monthLabels[month], value: number(value) / 1e6 }));
   const maximum = Math.max(...rows.map((item) => item.value), 1);
   document.querySelector("#premium-monthly-et").innerHTML = rows.map((item) => `<div class="monthly-et-column"><strong>${fmtDec.format(item.value)}</strong><div><i style="height:${item.value / maximum * 100}%"></i></div><span>${item.label}</span></div>`).join("");
-  document.querySelector("#premium-et-total").textContent = `Jami (aprel–sentabr): ${balanceMillions(actualEtMetadata.official_period_et_m3)} mln m³`;
+  document.querySelector("#premium-et-total").textContent = `Kasbi jami (aprel–sentabr): ${balanceMillions(actualEtMetadata.official_period_et_m3)} mln m³`;
   document.querySelector("#premium-real-et").textContent = premiumMillions(actualEtMetadata.official_period_et_m3);
-  document.querySelector("#premium-et-note").textContent = `${fmtInt.format(actualEtMetadata.matched_fields)} dala · ≥${fmtInt.format(actualEtMetadata.match_threshold_pct || 70)}% fazoviy moslik`;
+  document.querySelector("#premium-et-note").textContent = `Kasbi · ${fmtInt.format(actualEtMetadata.matched_fields)} dala · ≥${fmtInt.format(actualEtMetadata.match_threshold_pct || 70)}% fazoviy moslik`;
 }
 
 function renderPremiumWeather(payload, sourceLabel) {
@@ -276,7 +276,7 @@ function renderPremiumManagement(limit, actualEt, deficit) {
   const quality = premiumQualityMetrics();
   const qualityScore = quality.length ? sum(quality, (item) => item.value) / quality.length : 0;
   const items = [
-    { text: `Real ET rasmiy limitning ${fmtDec.format(fulfillment)}% qismini tashkil etdi; farq ${balanceMillions(Math.abs(saving))} mln m³.`, warning: saving < 0 },
+    { text: `Kasbi Real ET Jarqo‘rg‘on limitining ${fmtDec.format(fulfillment)}% qismini tashkil etdi; farq ${balanceMillions(Math.abs(saving))} mln m³.`, warning: saving < 0 },
     { text: `${fmtInt.format(actualEtMetadata?.matched_fields || 0)} dala real ET bilan fazoviy moslashtirilgan.`, warning: false },
     { text: weather ? `7 kunlik yog‘in ${fmtDec.format(weather.rain)} mm, ET0 ${fmtDec.format(weather.et0)} mm; sug‘orish nazorati zarur.` : "Open-Meteo ma’lumoti yuklanmoqda.", warning: weather?.deficit > 30 },
     { text: `${fmtInt.format(actualEtMetadata?.unmatched_fields || 0)} dala ET qamrovi chegarasidan tashqarida va alohida tekshiruv talab qiladi.`, warning: true },
@@ -292,7 +292,7 @@ function renderPremiumWaterBalance({ limit, supplied, used, actualEt, rain, grou
   document.querySelector("#premium-limit").textContent = premiumMillions(limit);
   document.querySelector("#premium-real-et").textContent = premiumMillions(actualEt);
   const svg = premiumWaterChartSvg(limit, actualEt, rain, groundwater, distributionLoss);
-  document.querySelector("#premium-water-chart").innerHTML = `${svg || '<div class="chart-loading">Oylik real ET yuklanmoqda…</div>'}<div class="water-chart-summary"><div><i class="limit-dot"></i><span>Rasmiy suv limiti</span><strong>${balanceMillions(limit)} mln m³</strong></div><div><i class="et-dot"></i><span>ET (Real)</span><strong>${balanceMillions(actualEt)} mln m³</strong></div><div><i class="rain-dot"></i><span>Yog‘ingarchilik</span><strong>${balanceMillions(rain)} mln m³</strong></div><div><i class="ground-dot"></i><span>Sizot suvlari oqimi</span><strong>${balanceMillions(groundwater)} mln m³</strong></div><div><i class="loss-dot"></i><span>Boshqa yo‘qotishlar</span><strong>${balanceMillions(distributionLoss)} mln m³</strong></div></div>`;
+  document.querySelector("#premium-water-chart").innerHTML = `${svg || '<div class="chart-loading">Oylik real ET yuklanmoqda…</div>'}<div class="water-chart-summary"><div><i class="limit-dot"></i><span>Rasmiy suv limiti</span><strong>${balanceMillions(limit)} mln m³</strong></div><div><i class="et-dot"></i><span>ET (Real) · Kasbi</span><strong>${balanceMillions(actualEt)} mln m³</strong></div><div><i class="rain-dot"></i><span>Yog‘ingarchilik</span><strong>${balanceMillions(rain)} mln m³</strong></div><div><i class="ground-dot"></i><span>Sizot suvlari oqimi</span><strong>${balanceMillions(groundwater)} mln m³</strong></div><div><i class="loss-dot"></i><span>Boshqa yo‘qotishlar</span><strong>${balanceMillions(distributionLoss)} mln m³</strong></div></div>`;
   renderPremiumManagement(limit, actualEt, deficit);
 }
 
@@ -336,7 +336,7 @@ async function loadWeather() {
     const response = await fetch(WEATHER_SNAPSHOT_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`Saqlangan ob-havo: ${response.status}`);
     const snapshot = await response.json();
-    renderWeather(snapshot.weather || snapshot, "Open-Meteo · saqlangan nusxa", true);
+    renderWeather(snapshot.weather || snapshot, "Open-Meteo · Kasbi saqlangan nusxasi", true);
   } catch (snapshotError) {
     const source = document.querySelector("#weather-source");
     source.textContent = "Open-Meteo ulanmagan";
@@ -513,7 +513,7 @@ function renderOfficialLimit(data) {
   document.querySelector("#balance-limit-status").classList.remove("estimated");
   document.querySelector("#limit-input-source").textContent = `mln m³ · rasmiy jami ${balanceMillions(total)}; oylar ${balanceMillions(monthTotal)}`;
   document.querySelector("#premium-limit").textContent = premiumMillions(total);
-  document.querySelector("#premium-period").textContent = "2025-yil, 1-aprel — 30-sentabr";
+  document.querySelector("#premium-period").textContent = "2025-yil, aprel–sentabr · ET manbasi Kasbi";
   updateBalancePeriodLabel();
   if (districtBalance) setBalanceInputs();
 }
@@ -568,11 +568,11 @@ function updateWaterBalance() {
     ["Dalalarda ishlatilgan", used, "used"], ["ET bo‘yicha sarflangan", actualEt, "et"],
   ];
   document.querySelector("#balance-flow").innerHTML = rows.map(([label, value, className]) => `<div class="flow-row"><span>${label}</span><div class="flow-track"><div class="flow-fill ${className}" style="width:${value / maximum * 100}%"></div></div><strong>${balanceMillions(value)}</strong></div>`).join("");
-  document.querySelector("#balance-et-source").textContent = realEt ? `real ET · aprel–sentabr · ${fmtInt.format(actualEtMetadata.matched_fields)} dala` : "ekin va tuproq evapotranspiratsiyasi";
-  document.querySelector("#balance-et-badge").textContent = realEt ? `Real ET · fazoviy moslashtirilgan${periodAligned ? " · davrlar teng" : ""}` : "Open-Meteo ET modeli";
-  document.querySelector("#balance-conclusion").textContent = deficit > 0 ? `ET talabi bo‘yicha ${balanceMillions(deficit)} mln m³ suv defitsiti mavjud` : `Mavjud suv manbalari ET talabini qoplaydi`;
+  document.querySelector("#balance-et-source").textContent = realEt ? `Kasbi Real ET · aprel–sentabr · ${fmtInt.format(actualEtMetadata.matched_fields)} dala` : "ekin va tuproq evapotranspiratsiyasi";
+  document.querySelector("#balance-et-badge").textContent = realEt ? `Kasbi Real ET · fazoviy moslashtirilgan${periodAligned ? " · davrlar teng" : ""}` : "Open-Meteo ET modeli";
+  document.querySelector("#balance-conclusion").textContent = deficit > 0 ? `ET talabi bo‘yicha ${balanceMillions(deficit)} mln m³ suv defitsiti mavjud` : `Ushbu hisob ssenariysida mavjud suv ET talabini qoplaydi`;
   document.querySelector("#balance-equation").textContent = realEt
-    ? `Real ET (aprel–sentabr) = Σ(oylik ET mm × dala ga × 10) = ${balanceMillions(realEt)} mln m³. Mavjud manba: ishlatilgan ${balanceMillions(used)} + samarali yog‘in ${balanceMillions(rain)} + sizot ${balanceMillions(groundwater)} mln m³${periodAligned ? "; yog‘in ham 2025-yil aprel–sentabr Open-Meteo davridan" : ""}. Ishlatilmagan limit: ${balanceMillions(unusedLimit)} mln m³.`
+    ? `Kasbi Real ET (aprel–sentabr) = Σ(oylik ET mm × dala ga × 10) = ${balanceMillions(realEt)} mln m³. Mavjud manba: ishlatilgan ${balanceMillions(used)} + samarali yog‘in ${balanceMillions(rain)} + sizot ${balanceMillions(groundwater)} mln m³${periodAligned ? "; yog‘in ham 2025-yil aprel–sentabr Open-Meteo davridan" : ""}. Ishlatilmagan limit: ${balanceMillions(unusedLimit)} mln m³.`
     : `ET sarfi = min(ETc ${balanceMillions(potentialEt)}, ishlatilgan ${balanceMillions(used)} + samarali yog‘in ${balanceMillions(rain)} + sizot ${balanceMillions(groundwater)}) = ${balanceMillions(actualEt)} mln m³. Ishlatilmagan limit: ${balanceMillions(unusedLimit)} mln m³.`;
   if (realEt) {
     const monthLabels = { 4: "Aprel", 5: "May", 6: "Iyun", 7: "Iyul", 8: "Avgust", 9: "Sentabr" };

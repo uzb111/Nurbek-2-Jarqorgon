@@ -1,3 +1,3 @@
 # Nurbek 2 · Jarqo‘rg‘on
 
-AgroTahlil umumiy tahlil dashboardi. Grafiklarda Jarqo‘rg‘on bo‘yicha jamlangan ma’lumotlar ishlatiladi. Kontur geometriyasi va boshqa batafsil GIS qatlamlari bu ommaviy nusxada joylanmagan. Real ET va suv limiti taqdim etilmagan.
+Ochiq AgroTahlil dashboardi. Ekinlar, tuproq, bonitet, sizot va 2025-yilgi rasmiy limit Jarqo‘rg‘ondan. Real ET, tavsiya va suv balansining yetishmagan tayanch ko‘rsatkichlari Kasbidan olingan. Ular Jarqo‘rg‘on o‘lchovlari emas. Suv berilishi va ishlatilishi hisobdagi taxminiy qiymatlardir. Batafsil GIS qatlamlari ommaviy nusxaga joylanmagan.
