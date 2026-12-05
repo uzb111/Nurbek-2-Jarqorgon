@@ -37,4 +37,4 @@ const server = http.createServer((request, response) => {
     response.end(data);
   });
 });
-server.listen(5174, () => console.log("AgroTahlil MVP: http://localhost:5174/dashboard/"));
+server.listen(5174, () => console.log("Geo-AI: http://localhost:5174/dashboard/"));

@@ -1,4 +1,4 @@
-# Nurbek 2 · Jarqo‘rg‘on
+# Geo-AI · Jarqo‘rg‘on
 
 [Dashboard](https://uzb111.github.io/Nurbek-2-Jarqorgon/dashboard/) · [Dalalar xaritasi](https://uzb111.github.io/Nurbek-2-Jarqorgon/dashboard/?view=map)
 
