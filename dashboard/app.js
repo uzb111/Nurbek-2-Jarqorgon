@@ -220,11 +220,11 @@ function renderPremiumWeather(payload, sourceLabel) {
   const weatherIcon = (index) => number(rain[index]) > .2 ? "🌧" : number(weatherCodes[index]) > 2 ? "⛅" : "☀";
   document.querySelector("#premium-forecast").innerHTML = times.slice(0, 7).map((date, index) => {
     const parsed = new Date(`${date}T12:00:00`);
-    return `<div class="forecast-day"><strong>${index === 0 ? "Bugun" : escapeHtml(dayFormatter.format(parsed))}</strong><small>${escapeHtml(dateFormatter.format(parsed))}</small><span class="forecast-icon">${weatherIcon(index)}</span><b>${fmtInt.format(maxTemps[index])}°</b><em>${fmtInt.format(minTemps[index])}°</em><span>♢ ${fmtDec.format(rain[index])} mm</span><span>≋ ${fmtInt.format(winds[index] || current.wind_speed_10m)} km/s</span></div>`;
+    return `<div class="forecast-day"><strong>${index === 0 ? "Bugun" : escapeHtml(dayFormatter.format(parsed))}</strong><small>${escapeHtml(dateFormatter.format(parsed))}</small><span class="forecast-icon">${weatherIcon(index)}</span><b>${fmtInt.format(maxTemps[index])}°</b><em>${fmtInt.format(minTemps[index])}°</em><span>♢ ${fmtDec.format(rain[index])} mm</span><span>≋ ${fmtInt.format(winds[index] || current.wind_speed_10m)} km/soat</span></div>`;
   }).join("");
   const average = maxTemps.length ? sum(maxTemps, Number) / maxTemps.length : number(current.temperature_2m);
   const totalRain = sum(rain, Number);
-  document.querySelector("#premium-weather-summary").innerHTML = `<div><i>♨</i><span>O‘rt. harorat<strong>${fmtDec.format(average)}°C</strong></span></div><div><i>☔</i><span>Jami yog‘ingarchilik<strong>${fmtDec.format(totalRain)} mm</strong></span></div><div><i>♢</i><span>O‘rt. namlik<strong>${fmtInt.format(current.relative_humidity_2m)}%</strong></span></div><div><i>≋</i><span>Shamol (hozir)<strong>${fmtDec.format(current.wind_speed_10m)} km/s</strong></span></div>`;
+  document.querySelector("#premium-weather-summary").innerHTML = `<div><i>♨</i><span>O‘rt. harorat<strong>${fmtDec.format(average)}°C</strong></span></div><div><i>☔</i><span>Jami yog‘ingarchilik<strong>${fmtDec.format(totalRain)} mm</strong></span></div><div><i>♢</i><span>O‘rt. namlik<strong>${fmtInt.format(current.relative_humidity_2m)}%</strong></span></div><div><i>≋</i><span>Shamol (hozir)<strong>${fmtDec.format(current.wind_speed_10m)} km/soat</strong></span></div>`;
   document.querySelector("#premium-weather-source").textContent = sourceLabel;
 }
 
@@ -312,7 +312,7 @@ function renderDistrictCropAssignment(features = []) {
   document.querySelector("#district-assignment-label").textContent = `${fmtInt.format(assigned)} / ${fmtInt.format(total)} dala`;
   document.querySelector("#district-assignment-bar").style.width = `${Math.min(share, 100)}%`;
   if (!assigned) {
-    document.querySelector("#district-assignment-note").textContent = "Ekinlar boshlang‘ich holatda kiritilmagan; tavsiya xaritada qo‘llangach yangilanadi.";
+    document.querySelector("#district-assignment-note").textContent = "Bu ssenariyda ekin hali qo‘lda kiritilmagan; manbadagi ekinlar alohida ko‘rsatiladi.";
     return;
   }
   const allocation = MAP_CROP_ORDER.map((group) => {
@@ -369,7 +369,7 @@ function renderDistrictAnalytics(data) {
 
 async function loadDistrictAnalytics() {
   try {
-    const response = await fetch(DISTRICT_ANALYTICS_URL, { cache: "no-store" });
+    const response = await fetch(DISTRICT_ANALYTICS_URL.replace("20260730-orchard1","20261205-local"), { cache: "no-store" });
     if (!response.ok) throw new Error(`Tuman analitikasi: ${response.status}`);
     renderDistrictAnalytics(await response.json());
   } catch (error) {
@@ -1743,7 +1743,7 @@ function renderMapView(features) {
   const visible = chooseMapFeatures(features);
   renderLayer(visible);
   document.querySelector("#map-hint").textContent = features.length === 0 ? "Dala topilmadi." : `${fmtInt.format(visible.length)} yagona dala ko‘rinmoqda — ekin kiritish uchun ustiga bosing`;
-  const etStatus = actualEtMetadata ? ` · real ET ${fmtInt.format(actualEtMetadata.matched_fields)} dala` : "";
+  const etStatus = actualEtMetadata?.months ? " · WaPOR AETI: umumiy qamrov" : "";
   document.querySelector("#data-status").textContent = `${fmtInt.format(fullData.features.length)} yagona dala · xaritada ${fmtInt.format(visible.length)}${etStatus}`;
 }
 
