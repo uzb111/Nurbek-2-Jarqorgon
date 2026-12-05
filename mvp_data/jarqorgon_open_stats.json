@@ -7,13 +7,13 @@
       "unit": "ha",
       "source_url": "https://siat.stat.uz/data/2038/?lang=uz",
       "verified_positive_rows": {
-        "2015": 10460.0,
-        "2016": 10425.0,
-        "2017": 9999.0,
-        "2018": 9127.0,
-        "2019": 9297.0,
-        "2020": 11812.0,
-        "2021": 9904.0
+        "2015": 10460,
+        "2016": 10425,
+        "2017": 9999,
+        "2018": 9127,
+        "2019": 9297,
+        "2020": 11812,
+        "2021": 9904
       },
       "published_zero_years": [
         "2010",
@@ -32,13 +32,13 @@
       "unit": "ha",
       "source_url": "https://siat.stat.uz/data/2039/?lang=uz",
       "verified_positive_rows": {
-        "2015": 9930.0,
-        "2016": 9743.0,
-        "2017": 8194.0,
-        "2018": 7084.0,
-        "2019": 7002.0,
-        "2020": 6285.0,
-        "2021": 5734.0
+        "2015": 9930,
+        "2016": 9743,
+        "2017": 8194,
+        "2018": 7084,
+        "2019": 7002,
+        "2020": 6285,
+        "2021": 5734
       },
       "published_zero_years": [
         "2010",
@@ -57,13 +57,13 @@
       "unit": "ha",
       "source_url": "https://siat.stat.uz/data/2041/?lang=uz",
       "verified_positive_rows": {
-        "2015": 940.0,
-        "2016": 1192.0,
-        "2017": 964.0,
-        "2018": 1437.0,
-        "2019": 1366.0,
-        "2020": 1377.0,
-        "2021": 1411.0
+        "2015": 940,
+        "2016": 1192,
+        "2017": 964,
+        "2018": 1437,
+        "2019": 1366,
+        "2020": 1377,
+        "2021": 1411
       },
       "published_zero_years": [
         "2010",
@@ -82,13 +82,13 @@
       "unit": "ha",
       "source_url": "https://siat.stat.uz/data/351/?lang=uz",
       "verified_positive_rows": {
-        "2015": 354.0,
-        "2016": 386.0,
-        "2017": 318.0,
-        "2018": 418.0,
-        "2019": 428.0,
-        "2020": 461.0,
-        "2021": 497.0
+        "2015": 354,
+        "2016": 386,
+        "2017": 318,
+        "2018": 418,
+        "2019": 428,
+        "2020": 461,
+        "2021": 497
       },
       "published_zero_years": [
         "2010",
@@ -120,6 +120,86 @@
       "unit": "mlrd so‘m",
       "value": 440.3,
       "source_url": "https://www.surxonstat.uz/uz/matbuot-markazi/qo-mita-yangiliklar/14195-qishloq-xo-jaligi-mahsulotlarini-yetishtirish"
+    },
+    {
+      "metric": "2025 yanvar–dekabr, don va dukkakli don yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 89994.2,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=6",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, kartoshka yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 30172.4,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=7",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, sabzavot yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 110403,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=8",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, poliz ekinlari yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 32317,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=9",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, meva yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 11566.7,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=10",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, uzum yetishtirish hajmi",
+      "unit": "tonna",
+      "value": 4582.8,
+      "period": "2025",
+      "scope": "Jarqo‘rg‘on tumani",
+      "source_url": "https://surxonstat.uz/uploads/2026/Yanvar/Qishloq_Dekabr25.pdf#page=11",
+      "published": "2026-01-27",
+      "note": "Tuman bo‘yicha 2025-yil jami. Kontur kesimidagi ma’lumot, hosildorlik yoki sug‘orish sarfi emas."
+    },
+    {
+      "metric": "2026, urug‘lik g‘alla maydoni",
+      "unit": "ha",
+      "value": 468,
+      "period": "2026",
+      "scope": "Jarqo‘rg‘on tumanidagi 11 ta vakolatli xo‘jalik",
+      "source_url": "https://gov.uz/oz/sherobod/news/view/171972",
+      "published": "2026-05-26",
+      "note": "Faqat urug‘lik g‘alla dasturi. Tuman bo‘yicha umumiy g‘alla maydoni yoki amaldagi hosil emas."
+    },
+    {
+      "metric": "2026, saralangan urug‘lik don yetishtirish rejasi",
+      "unit": "tonna",
+      "value": 1380.5,
+      "period": "2026",
+      "scope": "Jarqo‘rg‘on tumanidagi 11 ta vakolatli xo‘jalik",
+      "source_url": "https://gov.uz/oz/sherobod/news/view/171972",
+      "published": "2026-05-26",
+      "note": "Faqat urug‘lik g‘alla dasturi. Tuman bo‘yicha umumiy g‘alla maydoni yoki amaldagi hosil emas."
     }
   ]
 }
