@@ -6,10 +6,10 @@ const WEATHER_DIRECT_URL = "https://api.open-meteo.com/v1/forecast?latitude=37.5
 const OFFICIAL_PERIOD_WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive?latitude=37.5532&longitude=67.44876&start_date=2025-04-01&end_date=2025-09-30&daily=precipitation_sum,et0_fao_evapotranspiration&timezone=Asia%2FTashkent";
 const OFFICIAL_PERIOD_WEATHER_SNAPSHOT_URL = "../mvp_data/open_meteo_official_period_2025.json";
 const DISTRICT_BALANCE_URL = "../mvp_data/district_water_balance.json";
-const OFFICIAL_LIMIT_URL = "../mvp_data/official_water_limit_2025.json";
+const OFFICIAL_LIMIT_URL = "../mvp_data/official_water_limit_2026.json";
 const IRRIGATION_RULES_URL = "../mvp_data/config/irrigation_norms.csv";
 const ACTUAL_ET_URL = "../mvp_data/actual_et_by_field.json";
-const ACTUAL_ET_DASHBOARD_URL = "../mvp_data/actual_et_dashboard.json";
+const ACTUAL_ET_DASHBOARD_URL = "../mvp_data/jarqorgon_wapor_aeti.json";
 const DISTRICT_ANALYTICS_URL = "../mvp_data/district_analytics.json?v=20260730-orchard1";
 const FIELD_COMPONENTS_URL = "../mvp_data/geojson/field_components.geojson";
 const ORCHARD_FIELDS_URL = "../mvp_data/orchard_fields.json?v=20260730-orchard1";
@@ -171,7 +171,7 @@ function premiumQualityMetrics() {
   const totals = dashboardSummary.totals;
   return [
     { label: "Dala geometriyasi", value: 100 },
-    { label: "Real ET mosligi", value: actualEtMetadata ? percent(actualEtMetadata.matched_fields, actualEtMetadata.matched_fields + actualEtMetadata.unmatched_fields) : 0 },
+    { label: "Dala darajasida ET mosligi", value: 0 },
     { label: "Suv yo‘li", value: percent(0, 9050) },
     { label: "GMR ma’lumoti", value: 100 - percent(totals.gmr_proxy_polygons, totals.polygons) },
     { label: "Bonitet qamrovi", value: 100 - percent(totals.bonitet_missing_polygons, totals.polygons) },
@@ -204,17 +204,7 @@ function renderPremiumCropDistribution(summary) {
   document.querySelector("#premium-crop-count").textContent = `${fmtInt.format(summary.crops.length)} ekin turi · ${fmtInt.format(totalArea)} ga`;
 }
 
-function renderPremiumMonthlyEt() {
-  const values = actualEtMetadata?.official_period_monthly_m3;
-  if (!values) return;
-  const monthLabels = { 4: "Aprel", 5: "May", 6: "Iyun", 7: "Iyul", 8: "Avgust", 9: "Sentabr" };
-  const rows = Object.entries(values).map(([month, value]) => ({ month, label: monthLabels[month], value: number(value) / 1e6 }));
-  const maximum = Math.max(...rows.map((item) => item.value), 1);
-  document.querySelector("#premium-monthly-et").innerHTML = rows.map((item) => `<div class="monthly-et-column"><strong>${fmtDec.format(item.value)}</strong><div><i style="height:${item.value / maximum * 100}%"></i></div><span>${item.label}</span></div>`).join("");
-  document.querySelector("#premium-et-total").textContent = `Kasbi jami (aprel–sentabr): ${balanceMillions(actualEtMetadata.official_period_et_m3)} mln m³`;
-  document.querySelector("#premium-real-et").textContent = premiumMillions(actualEtMetadata.official_period_et_m3);
-  document.querySelector("#premium-et-note").textContent = `Kasbi · ${fmtInt.format(actualEtMetadata.matched_fields)} dala · ≥${fmtInt.format(actualEtMetadata.match_threshold_pct || 70)}% fazoviy moslik`;
-}
+
 
 function renderPremiumWeather(payload, sourceLabel) {
   const daily = payload?.daily || {};
@@ -238,63 +228,7 @@ function renderPremiumWeather(payload, sourceLabel) {
   document.querySelector("#premium-weather-source").textContent = sourceLabel;
 }
 
-function premiumWaterChartSvg(limit, actualEt, rainTotal, groundwaterTotal, distributionLoss) {
-  const labels = (officialLimit?.monthly_limits || []).map((item) => item.month);
-  const limitParts = (officialLimit?.monthly_limits || []).map((item) => number(item.limit_m3));
-  const etParts = labels.map((_, index) => number(actualEtMetadata?.official_period_monthly_m3?.[String(index + 4)]));
-  if (!labels.length || !etParts.some(Boolean)) return "";
-  const cumulative = (items) => items.map((_, index) => sum(items.slice(0, index + 1), Number));
-  const etCumulative = cumulative(etParts);
-  const shares = limitParts.map((value) => percent(value, sum(limitParts, Number)) / 100);
-  const rainCum = cumulative(shares.map((share) => rainTotal * share));
-  const groundwaterCum = cumulative(etParts.map((value) => groundwaterTotal * value / Math.max(actualEt, 1)));
-  const lossCum = cumulative(shares.map((share) => distributionLoss * share));
-  const width = 760, height = 290, left = 48, right = 18, top = 20, bottom = 38;
-  const plotWidth = width - left - right, plotHeight = height - top - bottom;
-  const maximum = Math.max(350e6, limit, actualEt);
-  const x = (index) => left + (index + .5) * plotWidth / labels.length;
-  const y = (value) => top + plotHeight - value / maximum * plotHeight;
-  const grid = [0, 50, 100, 150, 200, 250, 300, 350].map((value) => `<line x1="${left}" x2="${width - right}" y1="${y(value * 1e6)}" y2="${y(value * 1e6)}" stroke="#e7ece9"/><text x="${left - 9}" y="${y(value * 1e6) + 3}" text-anchor="end" fill="#68786f" font-size="9">${value}</text>`).join("");
-  const bars = labels.map((label, index) => {
-    const barWidth = 40, startX = x(index) - barWidth / 2;
-    const lossHeight = plotHeight - (y(lossCum[index]) - top);
-    const groundwaterHeight = plotHeight - (y(groundwaterCum[index]) - top);
-    const rainHeight = plotHeight - (y(rainCum[index]) - top);
-    return `<rect x="${startX}" y="${y(lossCum[index])}" width="${barWidth}" height="${lossHeight}" rx="3" fill="#a8b4ba"/><rect x="${startX}" y="${y(lossCum[index] + groundwaterCum[index])}" width="${barWidth}" height="${groundwaterHeight}" fill="#aa9be9"/><rect x="${startX}" y="${y(lossCum[index] + groundwaterCum[index] + rainCum[index])}" width="${barWidth}" height="${rainHeight}" rx="3" fill="#74d4c1"/>`;
-  }).join("");
-  const points = etCumulative.map((value, index) => `${x(index)},${y(value)}`).join(" ");
-  const dots = etCumulative.map((value, index) => `<circle cx="${x(index)}" cy="${y(value)}" r="4" fill="#fff" stroke="#1474ee" stroke-width="3"><title>${labels[index]}: ${balanceMillions(value)} mln m³</title></circle>`).join("");
-  const xLabels = labels.map((label, index) => `<text x="${x(index)}" y="${height - 12}" text-anchor="middle" fill="#52645a" font-size="9">${label}</text>`).join("");
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Rasmiy suv limiti va real ET oylik dinamikasi">${grid}${bars}<line x1="${left}" x2="${width - right}" y1="${y(limit)}" y2="${y(limit)}" stroke="#1474ee" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${points}" fill="none" stroke="#1474ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
-}
 
-function renderPremiumManagement(limit, actualEt, deficit) {
-  if (!dashboardSummary) return;
-  const fulfillment = percent(actualEt, limit);
-  const saving = limit - actualEt;
-  const weather = currentWeather ? weatherStats(currentWeather) : null;
-  const quality = premiumQualityMetrics();
-  const qualityScore = quality.length ? sum(quality, (item) => item.value) / quality.length : 0;
-  const items = [
-    { text: `Kasbi Real ET Jarqo‘rg‘on limitining ${fmtDec.format(fulfillment)}% qismini tashkil etdi; farq ${balanceMillions(Math.abs(saving))} mln m³.`, warning: saving < 0 },
-    { text: `${fmtInt.format(actualEtMetadata?.matched_fields || 0)} dala real ET bilan fazoviy moslashtirilgan.`, warning: false },
-    { text: weather ? `7 kunlik yog‘in ${fmtDec.format(weather.rain)} mm, ET0 ${fmtDec.format(weather.et0)} mm; sug‘orish nazorati zarur.` : "Open-Meteo ma’lumoti yuklanmoqda.", warning: weather?.deficit > 30 },
-    { text: `${fmtInt.format(actualEtMetadata?.unmatched_fields || 0)} dala ET qamrovi chegarasidan tashqarida va alohida tekshiruv talab qiladi.`, warning: true },
-    { text: `Umumiy ma’lumotlar sifati ${fmtInt.format(qualityScore)}% — ${qualityScore >= 90 ? "yaxshi darajada" : "qo‘shimcha tekshiruv zarur"}.`, warning: qualityScore < 90 },
-  ];
-  document.querySelector("#premium-management-summary").innerHTML = items.map((item) => `<div class="${item.warning ? "warning" : ""}"><i>${item.warning ? "!" : "✓"}</i><span>${escapeHtml(item.text)}</span></div>`).join("");
-  document.querySelector("#premium-fulfillment").textContent = fmtDec.format(fulfillment);
-  document.querySelector("#premium-saving").textContent = `${saving >= 0 ? "Farq" : "Ortiqcha talab"}: ${balanceMillions(Math.abs(saving))} mln m³`;
-  document.querySelector("#premium-saving").classList.toggle("negative", saving < 0);
-}
-
-function renderPremiumWaterBalance({ limit, supplied, used, actualEt, rain, groundwater, distributionLoss, deficit }) {
-  document.querySelector("#premium-limit").textContent = premiumMillions(limit);
-  document.querySelector("#premium-real-et").textContent = premiumMillions(actualEt);
-  const svg = premiumWaterChartSvg(limit, actualEt, rain, groundwater, distributionLoss);
-  document.querySelector("#premium-water-chart").innerHTML = `${svg || '<div class="chart-loading">Oylik real ET yuklanmoqda…</div>'}<div class="water-chart-summary"><div><i class="limit-dot"></i><span>Rasmiy suv limiti</span><strong>${balanceMillions(limit)} mln m³</strong></div><div><i class="et-dot"></i><span>ET (Real) · Kasbi</span><strong>${balanceMillions(actualEt)} mln m³</strong></div><div><i class="rain-dot"></i><span>Yog‘ingarchilik</span><strong>${balanceMillions(rain)} mln m³</strong></div><div><i class="ground-dot"></i><span>Sizot suvlari oqimi</span><strong>${balanceMillions(groundwater)} mln m³</strong></div><div><i class="loss-dot"></i><span>Boshqa yo‘qotishlar</span><strong>${balanceMillions(distributionLoss)} mln m³</strong></div></div>`;
-  renderPremiumManagement(limit, actualEt, deficit);
-}
 
 function renderWeather(payload, sourceLabel, fallback = false) {
   currentWeather = payload;
@@ -318,49 +252,16 @@ function renderWeather(payload, sourceLabel, fallback = false) {
 }
 
 async function loadWeather() {
-  const liveSources = [
-    { url: WEATHER_API_URL, label: "Open-Meteo · jonli API" },
-    { url: WEATHER_DIRECT_URL, label: "Open-Meteo · jonli API (to‘g‘ridan-to‘g‘ri)" },
-  ];
-  for (const source of liveSources) {
-    try {
-      const response = await fetch(source.url, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Open-Meteo: ${response.status}`);
-      renderWeather(await response.json(), source.label);
-      return;
-    } catch (error) {
-      console.warn(`Weather source unavailable: ${source.url}`, error);
-    }
-  }
   try {
-    const response = await fetch(WEATHER_SNAPSHOT_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Saqlangan ob-havo: ${response.status}`);
-    const snapshot = await response.json();
-    renderWeather(snapshot.weather || snapshot, "Open-Meteo · Kasbi saqlangan nusxasi", true);
-  } catch (snapshotError) {
-    const source = document.querySelector("#weather-source");
-    source.textContent = "Open-Meteo ulanmagan";
-    source.classList.add("offline");
+    const response = await fetch(WEATHER_DIRECT_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("Jarqo‘rg‘on ob-havosi yuklanmadi");
+    renderWeather(await response.json(), "Open-Meteo · Jarqo‘rg‘on");
+  } catch (error) {
+    document.querySelector("#weather-source").textContent = "Jarqo‘rg‘on jonli ob-havosi yuklanmadi";
+    document.querySelector("#premium-weather-source").textContent = "Jarqo‘rg‘on jonli ob-havosi yuklanmadi";
     weatherLoadComplete = true;
-    renderConclusions();
     updateRecommendationControl();
-    console.warn("Weather unavailable", snapshotError);
-  }
-}
-
-async function loadOfficialPeriodWeather() {
-  const sources = [OFFICIAL_PERIOD_WEATHER_URL, OFFICIAL_PERIOD_WEATHER_SNAPSHOT_URL];
-  for (const url of sources) {
-    try {
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Open-Meteo tarixiy davr: ${response.status}`);
-      const payload = await response.json();
-      officialPeriodWeather = payload.weather || payload;
-      if (districtBalance) updateWaterBalance();
-      return;
-    } catch (error) {
-      console.warn(`Official-period weather unavailable: ${url}`, error);
-    }
+    console.warn(error);
   }
 }
 
@@ -383,19 +284,19 @@ function renderDashboard(summary) {
   document.querySelector("#kpi-features").textContent = fmtInt.format(t.polygons);
   document.querySelector("#kpi-fields").textContent = `${fmtInt.format(t.fields)} mantiqiy dala`;
   document.querySelector("#kpi-area").textContent = fmtInt.format(t.area_ha);
-  document.querySelector("#kpi-water").textContent = `${fmtDec.format(t.planned_water_m3 / 1e6)} mln m³`;
-  document.querySelector("#kpi-norm").textContent = `${fmtInt.format(t.weighted_norm_m3ha)} m³/ga o‘rtacha`;
+  document.querySelector("#kpi-water").textContent = `${(t.planned_water_m3 == null ? "—" : fmtDec.format(t.planned_water_m3 / 1e6))} mln m³`;
+  document.querySelector("#kpi-norm").textContent = `${(t.weighted_norm_m3ha == null ? "—" : fmtInt.format(t.weighted_norm_m3ha))} m³/ga o‘rtacha`;
   document.querySelector("#kpi-review").textContent = fmtInt.format(t.estimated_polygons);
-  document.querySelector("#crop-bars").innerHTML = barRows(summary.crops, t.planned_water_m3);
-  document.querySelector("#gmr-bars").innerHTML = simpleRows(summary.gmrs, t.planned_water_m3, 6);
+  document.querySelector("#crop-bars").innerHTML = t.planned_water_m3 == null ? "<p>Mahalliy suv rejasi topilmadi.</p>" : barRows(summary.crops, t.planned_water_m3);
+  document.querySelector("#gmr-bars").innerHTML = t.planned_water_m3 == null ? "<p>GMR kesimida suv hajmi topilmadi.</p>" : simpleRows(summary.gmrs, t.planned_water_m3, 6);
 
   const observedShare = percent(t.observed_polygons, t.polygons);
   const donut = document.querySelector("#quality-donut");
   donut.style.setProperty("--observed", observedShare);
   document.querySelector("#quality-percent").textContent = `${fmtDec.format(observedShare)}%`;
-  document.querySelector("#quality-legend").innerHTML = `<div class="legend-item"><i style="background:#17663b"></i><span>Manba asosida</span><strong>${fmtInt.format(t.observed_polygons)}</strong><small>${fmtDec.format(t.observed_water_m3 / 1e6)} mln m³</small></div><div class="legend-item"><i style="background:#d88917"></i><span>Taxminiy</span><strong>${fmtInt.format(t.estimated_polygons)}</strong><small>${fmtDec.format(t.estimated_water_m3 / 1e6)} mln m³</small></div>`;
+  document.querySelector("#quality-legend").innerHTML = `<div class="legend-item"><i style="background:#17663b"></i><span>Manba asosida</span><strong>${fmtInt.format(t.observed_polygons)}</strong><small>${(t.observed_water_m3 == null ? "—" : fmtDec.format(t.observed_water_m3 / 1e6))} mln m³</small></div><div class="legend-item"><i style="background:#d88917"></i><span>Taxminiy</span><strong>${fmtInt.format(t.estimated_polygons)}</strong><small>${(t.estimated_water_m3 == null ? "—" : fmtDec.format(t.estimated_water_m3 / 1e6))} mln m³</small></div>`;
   const observedWaterShare = percent(t.observed_water_m3, t.planned_water_m3);
-  document.querySelector("#water-composition").innerHTML = `<div class="composition-track"><div class="composition-observed" style="width:${observedWaterShare}%"></div><div class="composition-estimated" style="width:${100 - observedWaterShare}%"></div></div><div class="composition-legend"><div><span>Manba asosidagi suv</span><strong>${fmtDec.format(t.observed_water_m3 / 1e6)} mln m³</strong><small>${fmtDec.format(observedWaterShare)}% jami hajmdan</small></div><div><span>Taxminiy suv</span><strong>${fmtDec.format(t.estimated_water_m3 / 1e6)} mln m³</strong><small>${fmtDec.format(100 - observedWaterShare)}% jami hajmdan</small></div></div>`;
+  document.querySelector("#water-composition").innerHTML = t.planned_water_m3 == null ? "<p>Mahalliy suv hisobi topilmadi.</p>" : `<div class="composition-track"><div class="composition-observed" style="width:${observedWaterShare}%"></div><div class="composition-estimated" style="width:${100 - observedWaterShare}%"></div></div><div class="composition-legend"><div><span>Manba asosidagi suv</span><strong>${(t.observed_water_m3 == null ? "—" : fmtDec.format(t.observed_water_m3 / 1e6))} mln m³</strong><small>${fmtDec.format(observedWaterShare)}% jami hajmdan</small></div><div><span>Taxminiy suv</span><strong>${(t.estimated_water_m3 == null ? "—" : fmtDec.format(t.estimated_water_m3 / 1e6))} mln m³</strong><small>${fmtDec.format(100 - observedWaterShare)}% jami hajmdan</small></div></div>`;
   document.querySelector("#data-status").textContent = `${fmtInt.format(t.polygons)} poligon · tahlil tayyor`;
   document.querySelector("#premium-area").textContent = fmtInt.format(t.area_ha);
   document.querySelector("#premium-fields").textContent = `SHP · ${fmtInt.format(t.fields)} DALA`;
@@ -447,9 +348,10 @@ function renderDistrictAnalytics(data) {
   document.querySelector("#district-gmr-distribution").innerHTML = data.gmr.map((item) => `<div><span>GMR ${escapeHtml(item.gmr)}</span><div><i style="width:${item.share_pct}%"></i></div><strong>${fmtDec.format(item.share_pct)}%</strong><small>${fmtInt.format(item.area_ha)} ga · ${fmtInt.format(item.fields)} dala</small></div>`).join("");
 
   const recommendation = data.recommendation;
-  document.querySelector("#district-recommendation-area").textContent = fmtInt.format(recommendation.total_area_ha);
+  document.querySelector("#district-recommendation-area").textContent = recommendation.total_area_ha == null ? "—" : fmtInt.format(recommendation.total_area_ha);
   document.querySelector("#district-recommendation-bars").innerHTML = recommendation.crops.map((crop) => `<div><div class="recommendation-bar-heading"><span><i style="background:${crop.color}"></i>${escapeHtml(crop.label)}</span><strong>${fmtInt.format(crop.area_ha)} ga</strong><small>${fmtInt.format(crop.fields)} dala · ${fmtDec.format(crop.share_pct)}%</small></div><div class="recommendation-track"><i style="width:${Math.max(crop.share_pct, .25)}%;background:${crop.color}"></i></div></div>`).join("");
   const orchard = recommendation.crops.find((crop) => crop.group === "orchard");
+  if (!orchard) document.querySelector("#district-recommendation-note").textContent = "Mahalliy sug‘orish me’yorlari va suv hisobi topilmagani sabab tavsiya hisoblanmadi.";
   if (orchard) {
     const priority = recommendation.orchard_priority;
     document.querySelector("#district-recommendation-note").textContent = `${fmtInt.format(orchard.fields)} doimiy bog‘ (${fmtInt.format(orchard.area_ha)} ga) uchun ${fmtDec.format(number(priority?.water_need_m3) / 1e6)} mln m³ suv ajratildi; boshqa ekinlar yer, suv va ob-havo sharoitiga mos joylashtirildi.`;
@@ -480,137 +382,88 @@ function balanceMillions(value) { return fmtDec.format(number(value) / 1e6); }
 function premiumMillions(value) { return fmtPrecise.format(number(value) / 1e6); }
 
 function setBalanceInputs() {
-  if (!districtBalance) return;
-  const defaults = districtBalance.editable_defaults;
-  const limit = officialLimit?.total_limit_m3 ?? defaults.limit_m3;
-  const supplied = officialLimit ? limit * .88 : defaults.supplied_m3;
-  const used = officialLimit ? supplied * .82 : defaults.used_m3;
-  document.querySelector("#input-water-limit").value = (limit / 1e6).toFixed(2);
-  document.querySelector("#input-water-supplied").value = (supplied / 1e6).toFixed(2);
-  document.querySelector("#input-water-used").value = (used / 1e6).toFixed(2);
+  document.querySelector("#input-water-limit").value = officialLimit ? (officialLimit.total_limit_m3 / 1e6).toFixed(6) : "";
+  document.querySelector("#input-water-supplied").value = "";
+  document.querySelector("#input-water-used").value = "";
   updateWaterBalance();
 }
-
 function updateBalancePeriodLabel() {
-  if (officialLimit) {
-    document.querySelector("#balance-period").textContent = `${officialLimit.period.start} — ${officialLimit.period.end} · rasmiy limit · barcha iste’molchilar`;
-  } else if (districtBalance) {
-    document.querySelector("#balance-period").textContent = `${districtBalance.period.start_date} — ${districtBalance.period.end_date} · ${fmtInt.format(districtBalance.period.days)} kun · ${fmtInt.format(districtBalance.field_totals.area_ha)} ga`;
-  }
+  if (officialLimit) document.querySelector("#balance-period").textContent = `${officialLimit.period.start} — ${officialLimit.period.end} · rasmiy limit · barcha iste’molchilar`;
 }
-
 function renderOfficialLimit(data) {
   officialLimit = data;
-  const total = number(data.total_limit_m3);
-  const monthTotal = sum(data.monthly_limits || [], (item) => item.limit_m3);
-  const maximum = Math.max(...(data.monthly_limits || []).map((item) => number(item.limit_m3)), 1);
+  const total = data.total_limit_m3;
+  const rows = data.monthly_limits || [];
+  const maximum = Math.max(...rows.map(item => item.limit_m3), 1);
   document.querySelector("#official-limit-card").hidden = false;
-  document.querySelector("#official-limit-title").textContent = `${data.district} · ${data.period.label}`;
-  document.querySelector("#official-limit-total").textContent = `${balanceMillions(total)} mln m³`;
-  document.querySelector("#official-limit-note").textContent = `${data.period.start} — ${data.period.end}. ${data.source.note}`;
-  document.querySelector("#official-limit-months").innerHTML = (data.monthly_limits || []).map((item) => `<div class="official-month"><div><strong>${escapeHtml(item.month)}</strong><span>${balanceMillions(item.limit_m3)} mln m³</span></div><div class="official-track"><i style="width:${number(item.limit_m3) / maximum * 100}%"></i></div></div>`).join("");
-  document.querySelector("#balance-limit-status").textContent = "Rasmiy limit · 2025";
+  document.querySelector("#official-limit-title").textContent = data.period.label;
+  document.querySelector("#official-limit-total").textContent = `${premiumMillions(total)} mln m³`;
+  document.querySelector("#official-limit-note").textContent = `${data.source.note} 2025: 279,9 mln m³ (jami), 272,9 mln m³ (3-ilovada sug‘orish).`;
+  document.querySelector("#official-limit-months").innerHTML = rows.map(item => `<div class="official-month"><div><strong>${escapeHtml(item.month)}</strong><span>${premiumMillions(item.limit_m3)} mln m³</span></div><div class="official-track"><i style="width:${item.limit_m3 / maximum * 100}%"></i></div></div>`).join("");
+  document.querySelector("#balance-limit-status").textContent = "Rasmiy limit · 2026";
   document.querySelector("#balance-limit-status").classList.remove("estimated");
-  document.querySelector("#limit-input-source").textContent = `mln m³ · rasmiy jami ${balanceMillions(total)}; oylar ${balanceMillions(monthTotal)}`;
+  document.querySelector("#limit-input-source").textContent = "mln m³ · Kengash qarori";
   document.querySelector("#premium-limit").textContent = premiumMillions(total);
-  document.querySelector("#premium-period").textContent = "2025-yil, aprel–sentabr · ET manbasi Kasbi";
+  document.querySelector("#premium-period").textContent = "2026-yil, aprel–sentabr · Jarqo‘rg‘on";
   updateBalancePeriodLabel();
-  if (districtBalance) setBalanceInputs();
+  setBalanceInputs();
 }
-
 async function loadOfficialLimit() {
   try {
     const response = await fetch(OFFICIAL_LIMIT_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Rasmiy limit yuklanmadi: ${response.status}`);
+    if (!response.ok) throw new Error("Rasmiy limit yuklanmadi");
     renderOfficialLimit(await response.json());
   } catch (error) {
-    document.querySelector("#balance-limit-status").textContent = "Jarqo‘rg‘on limiti berilmagan";
+    document.querySelector("#balance-limit-status").textContent = "Jarqo‘rg‘on limiti yuklanmadi";
     console.warn(error);
   }
 }
-
 function updateWaterBalance() {
-  if (!districtBalance) return;
-  const limit = number(document.querySelector("#input-water-limit").value) * 1e6;
-  const supplied = number(document.querySelector("#input-water-supplied").value) * 1e6;
-  const used = number(document.querySelector("#input-water-used").value) * 1e6;
-  const realEt = number(actualEtMetadata?.official_period_et_m3);
-  const potentialEt = districtBalance.evapotranspiration.potential_etc_m3;
-  const etDemand = realEt || potentialEt;
-  const periodRainMm = officialPeriodWeather ? sum(officialPeriodWeather.daily?.precipitation_sum || [], Number) : 0;
-  const periodAligned = Boolean(realEt && periodRainMm && actualEtMetadata?.matched_area_ha);
-  const rain = periodAligned
-    ? periodRainMm * .8 * number(actualEtMetadata.matched_area_ha) * 10
-    : districtBalance.weather.effective_rain_m3;
-  const groundwater = periodAligned
-    ? number(actualEtMetadata.official_period_groundwater_m3)
-    : districtBalance.evapotranspiration.groundwater_contribution_m3;
-  const availableForEt = used + rain + groundwater;
-  const actualEt = realEt || Math.min(potentialEt, availableForEt);
-  const deficit = Math.max(etDemand - availableForEt, 0);
-  const distributionLoss = Math.max(supplied - used, 0);
-  const unusedLimit = Math.max(limit - supplied, 0);
-
-  document.querySelector("#balance-limit").textContent = balanceMillions(limit);
-  document.querySelector("#balance-supplied").textContent = balanceMillions(supplied);
-  document.querySelector("#balance-used").textContent = balanceMillions(used);
-  document.querySelector("#balance-actual-et").textContent = balanceMillions(actualEt);
-  document.querySelector("#balance-supply-share").textContent = `${fmtDec.format(percent(supplied, limit))}% limit berilgan`;
-  document.querySelector("#balance-use-share").textContent = `${fmtDec.format(percent(used, supplied))}% berilgan suvdan`;
-  document.querySelector("#balance-loss").textContent = `${balanceMillions(distributionLoss)} mln m³`;
-  document.querySelector("#balance-rain").textContent = `${balanceMillions(rain)} mln m³`;
-  document.querySelector("#balance-groundwater").textContent = `${balanceMillions(groundwater)} mln m³`;
-  document.querySelector("#balance-deficit").textContent = `${balanceMillions(deficit)} mln m³`;
-
-  const maximum = Math.max(limit, supplied, used, actualEt, 1);
-  const rows = [
-    ["Umumiy limit", limit, "limit"], ["Amalda berilgan", supplied, "supplied"],
-    ["Dalalarda ishlatilgan", used, "used"], ["ET bo‘yicha sarflangan", actualEt, "et"],
+  const put = (id, value) => { document.querySelector("#" + id).textContent = value; };
+  const read = id => {
+    const input = document.querySelector("#" + id);
+    return input.value !== "" && input.validity.valid ? Number(input.value) * 1e6 : null;
+  };
+  const limit = read("input-water-limit"), supplied = read("input-water-supplied"), used = read("input-water-used");
+  const data = actualEtMetadata;
+  const rows = data?.months ? Object.entries(data.months).filter(([id]) => id.startsWith("2026-")).sort() : [];
+  const fullPeriod = rows.map(x=>x[0]).join(",") === "2026-04,2026-05,2026-06,2026-07,2026-08,2026-09" && rows.every(([,r])=>r.coverage_pct >= 99.99);
+  const et = fullPeriod ? sum(rows, ([,r]) => r.volume_m3) : null;
+  const show = value => value == null ? "—" : premiumMillions(value);
+  const share = (v, denominator) => v == null || !denominator ? "Ma’lumot topilmadi" : fmtDec.format(percent(v,denominator)) + "% · qo‘lda kiritilgan qiymat";
+  put("balance-limit",show(limit)); put("balance-supplied",show(supplied)); put("balance-used",show(used));
+  put("balance-supply-share",share(supplied,limit)); put("balance-use-share",share(used,supplied));
+  put("balance-loss",supplied != null && used != null && supplied >= used ? show(supplied-used) + " mln m³" : "—");
+  put("balance-actual-et",show(et)); put("premium-real-et",show(et));
+  put("balance-et-source","FAO WaPOR v3 · dala konturlari");
+  put("balance-et-badge","Sun’iy yo‘ldosh modeli · AETI");
+  put("premium-et-note",data ? `WaPOR · ${fmtInt.format(data.union_ha)} ga · ~300 m` : "Jarqo‘rg‘on ET yuklanmadi");
+  put("premium-et-total",et == null ? "To‘liq mavsum natijasi mavjud emas" : `Aprel–sentabr: ${show(et)} mln m³`);
+  put("premium-fulfillment","—"); put("premium-saving","Qamrovlar turlicha");
+  put("balance-conclusion","To‘liq suv balansi uchun o‘lchovlar yetishmaydi");
+  put("balance-equation","WaPOR AETI = Σ (oylik piksel mm × dala bilan kesishgan piksel maydoni m² ÷ 1 000). Bu sug‘orish uchun olingan yoki yetkazilgan suv hajmi emas.");
+  put("balance-excluded","ET faqat xaritadagi dala konturlari birlashmasidan hisoblandi. Rastr ~300 m; har dala uchun mustaqil o‘lchov emas.");
+  const rain = data?.weather?.["2026"]?.rain_mm;
+  const et0 = data?.weather?.["2026"]?.et0_mm;
+  put("balance-rain",rain == null ? "—" : fmtDec.format(rain) + " mm");
+  const months=["Aprel","May","Iyun","Iyul","Avgust","Sentabr"];
+  const items=rows.map(([m,r])=>({label:months[Number(m.slice(-2))-4],water_m3:r.volume_m3}));
+  const maxEt=Math.max(1,...items.map(x=>x.water_m3));
+  document.querySelector("#premium-monthly-et").innerHTML = items.length ? items.map(item=>`<div class="monthly-et-column"><strong>${show(item.water_m3)}</strong><div><i style="height:${item.water_m3/maxEt*100}%"></i></div><span>${item.label}</span></div>`).join("") : '<div class="chart-loading">Jarqo‘rg‘on AETI yuklanmadi</div>';
+  document.querySelector("#balance-crop-et").innerHTML=barRows(items,et,6);
+  const flow=[["Rasmiy limit",limit,"limit"],["Berilgan suv",supplied,"supplied"],["Ishlatilgan suv",used,"used"],["FAO WaPOR AETI",et,"et"]];
+  const maximum=Math.max(1,...flow.map(x=>x[1] ?? 0));
+  const flowHtml=flow.map(([label,value,c])=>`<div class="flow-row"><span>${label}</span><div class="flow-track"><div class="flow-fill ${c}" style="width:${(value??0)/maximum*100}%"></div></div><strong>${show(value)}</strong></div>`).join("");
+  document.querySelector("#balance-flow").innerHTML=flowHtml;
+  document.querySelector("#premium-water-chart").innerHTML=flowHtml;
+  const notes=[
+    "Suv limiti rasmiy qarordan; amalda yetkazilgan va ishlatilgan suv uchun ochiq hisobot topilmadi.",
+    "WaPOR AETI yog‘in va sug‘orishdan kelgan namlikni ajratmaydi; uni limitga bo‘lib bajarilish foizi chiqarilmaydi.",
+    rain != null && et0 != null ? `Open-Meteo ERA5 nuqtasi: aprel–sentabr yog‘in ${fmtDec.format(rain)} mm; ET₀ ${fmtDec.format(et0)} mm.` : ""
   ];
-  document.querySelector("#balance-flow").innerHTML = rows.map(([label, value, className]) => `<div class="flow-row"><span>${label}</span><div class="flow-track"><div class="flow-fill ${className}" style="width:${value / maximum * 100}%"></div></div><strong>${balanceMillions(value)}</strong></div>`).join("");
-  document.querySelector("#balance-et-source").textContent = realEt ? `Kasbi Real ET · aprel–sentabr · ${fmtInt.format(actualEtMetadata.matched_fields)} dala` : "ekin va tuproq evapotranspiratsiyasi";
-  document.querySelector("#balance-et-badge").textContent = realEt ? `Kasbi Real ET · fazoviy moslashtirilgan${periodAligned ? " · davrlar teng" : ""}` : "Open-Meteo ET modeli";
-  document.querySelector("#balance-conclusion").textContent = deficit > 0 ? `ET talabi bo‘yicha ${balanceMillions(deficit)} mln m³ suv defitsiti mavjud` : `Ushbu hisob ssenariysida mavjud suv ET talabini qoplaydi`;
-  document.querySelector("#balance-equation").textContent = realEt
-    ? `Kasbi Real ET (aprel–sentabr) = Σ(oylik ET mm × dala ga × 10) = ${balanceMillions(realEt)} mln m³. Mavjud manba: ishlatilgan ${balanceMillions(used)} + samarali yog‘in ${balanceMillions(rain)} + sizot ${balanceMillions(groundwater)} mln m³${periodAligned ? "; yog‘in ham 2025-yil aprel–sentabr Open-Meteo davridan" : ""}. Ishlatilmagan limit: ${balanceMillions(unusedLimit)} mln m³.`
-    : `ET sarfi = min(ETc ${balanceMillions(potentialEt)}, ishlatilgan ${balanceMillions(used)} + samarali yog‘in ${balanceMillions(rain)} + sizot ${balanceMillions(groundwater)}) = ${balanceMillions(actualEt)} mln m³. Ishlatilmagan limit: ${balanceMillions(unusedLimit)} mln m³.`;
-  if (realEt) {
-    const monthLabels = { 4: "Aprel", 5: "May", 6: "Iyun", 7: "Iyul", 8: "Avgust", 9: "Sentabr" };
-    const monthRows = Object.entries(actualEtMetadata.official_period_monthly_m3 || {}).map(([month, value]) => ({ label: monthLabels[month] || month, water_m3: value }));
-    document.querySelector("#balance-crop-et").innerHTML = barRows(monthRows, realEt, 6);
-    document.querySelector("#balance-excluded").textContent = `${fmtInt.format(actualEtMetadata.unmatched_fields)} dala (${fmtDec.format(actualEtMetadata.unmatched_area_ha)} ga) real ET bilan 70% chegarada moslashmagan; real ET jami bu maydonlarni o‘z ichiga olmaydi.`;
-  }
-  renderPremiumMonthlyEt();
-  renderPremiumQuality();
-  renderPremiumWaterBalance({ limit, supplied, used, actualEt, rain, groundwater, distributionLoss, deficit });
-  if (geoLayer) geoLayer.setStyle(styleFor);
-  if (selectedFeature) { renderFieldDecision(selectedFeature.properties); renderRouteReport(selectedFeature.properties); }
+  document.querySelector("#premium-management-summary").innerHTML=notes.filter(Boolean).map(line=>`<div><span>${escapeHtml(line)}</span></div>`).join("");
 }
 
-function renderDistrictBalance(data) {
-  districtBalance = data;
-  document.querySelector("#balance-district").textContent = `${data.district.name} tumani`;
-  updateBalancePeriodLabel();
-  const cropLabels = { cotton: "Paxta", winter_grain: "Bug‘doy", alfalfa: "Beda", maize: "Makkajo‘xori", orchard: "Bog‘", melons: "Poliz", vegetables: "Sabzavot" };
-  const maximum = Math.max(...data.crop_groups.map((group) => group.etc_m3), 1);
-  document.querySelector("#balance-crop-et").innerHTML = data.crop_groups.map((group) => `<div class="bar-row"><span>${cropLabels[group.group] || group.group}</span><div class="bar-track"><div class="bar-fill" style="width:${group.etc_m3 / maximum * 100}%"></div></div><span class="bar-value">${balanceMillions(group.etc_m3)}</span></div>`).join("");
-  document.querySelector("#balance-excluded").textContent = `${fmtInt.format(data.field_totals.unassigned_polygons_excluded)} poligon (${fmtDec.format(data.field_totals.unassigned_area_ha_excluded)} ga) tuman kodi bo‘sh bo‘lgani uchun ushbu hisobga kiritilmadi.`;
-  setBalanceInputs();
-  if (geoLayer) geoLayer.setStyle(styleFor);
-  if (!document.querySelector("#dashboard-view").hidden) document.querySelector("#data-status").textContent = `${data.district.name} · ${data.period.days} kun`;
-}
-
-async function loadDistrictBalance() {
-  try {
-    const response = await fetch(DISTRICT_BALANCE_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Tuman suv balansi yuklanmadi: ${response.status}`);
-    renderDistrictBalance(await response.json());
-    updateRecommendationControl();
-  } catch (error) {
-    document.querySelector("#balance-period").textContent = error.message;
-    console.error(error);
-  }
-}
 
 async function loadIrrigationRules() {
   try {
@@ -620,7 +473,7 @@ async function loadIrrigationRules() {
     const headers = lines.shift().split(",");
     irrigationRules = lines.map((line) => Object.fromEntries(line.split(",").map((value, index) => [headers[index], value])));
     if (fullData) {
-      applyStoredCropAssignments(fullData.features);
+      for (const feature of fullData.features) if (manualCropAssignments[feature.properties.field_id]) applyManualCrop(feature.properties,manualCropAssignments[feature.properties.field_id]);
       if (geoLayer) geoLayer.setStyle(styleFor);
     }
     if (splitState.parts.length) {
@@ -1580,14 +1433,14 @@ function renderConclusions() {
   const conclusions = [
     { title: "Tahlil qamrovi", text: `${fmtInt.format(t.polygons)} poligon ${fmtInt.format(t.fields)} ta mantiqiy dalaga birlashtirilgan.`, formula: `qamrov = ${fmtInt.format(t.polygons)} poligon / ${fmtInt.format(t.fields)} dala` },
     { title: "Umumiy yer maydoni", text: `Hisobga olingan maydon ${fmtInt.format(t.area_ha)} gektarni tashkil etadi.`, formula: "maydon = Σ poligon maydoni" },
-    { title: "Mavsumiy suv rejasi", text: `PNG normativ jadvallari asosidagi jami reja ${fmtDec.format(t.planned_water_m3 / 1e6)} mln m³.`, formula: "jami suv = Σ(maydon × norma)" },
-    { title: "O‘rtacha suv normasi", text: `Maydon bo‘yicha vaznlangan o‘rtacha norma ${fmtInt.format(t.weighted_norm_m3ha)} m³/ga.`, formula: "o‘rtacha norma = jami suv / jami maydon" },
+    { title: "Mavsumiy suv rejasi", text: `PNG normativ jadvallari asosidagi jami reja ${(t.planned_water_m3 == null ? "—" : fmtDec.format(t.planned_water_m3 / 1e6))} mln m³.`, formula: "jami suv = Σ(maydon × norma)" },
+    { title: "O‘rtacha suv normasi", text: `Maydon bo‘yicha vaznlangan o‘rtacha norma ${(t.weighted_norm_m3ha == null ? "—" : fmtInt.format(t.weighted_norm_m3ha))} m³/ga.`, formula: "o‘rtacha norma = jami suv / jami maydon" },
     { title: "Manba asosidagi hisob", text: `${fmtDec.format(observedShare)}% poligonda ekin va GMR manba ma’lumotiga tayangan.`, formula: `${fmtInt.format(t.observed_polygons)} / ${fmtInt.format(t.polygons)} × 100`, tone: observedShare < 50 ? "warning" : "" },
     { title: "Taxminiy hisob ulushi", text: `${fmtDec.format(estimatedShare)}% poligon dala ma’lumoti bilan keyinchalik tasdiqlanishi kerak.`, formula: `${fmtInt.format(t.estimated_polygons)} / ${fmtInt.format(t.polygons)} × 100`, tone: estimatedShare > 50 ? "warning" : "" },
     { title: "Ekin ma’lumoti", text: `${fmtInt.format(t.crop_proxy_polygons)} poligonda ekin eng yaqin ekinli dala orqali baholangan.`, formula: "ekin taxmini = eng yaqin ma’lum ekin", tone: "warning" },
     { title: "GMR ma’lumoti", text: `${fmtInt.format(t.gmr_proxy_polygons)} poligonda GMR eng yaqin ma’lum poligondan olingan.`, formula: "GMR taxmini = nearest known GMR", tone: "warning" },
     { title: "Eng katta suv iste’molchisi", text: `${topCrop.label} uchun ${fmtDec.format(topCrop.water_m3 / 1e6)} mln m³ rejalashtirilgan.`, formula: "maksimum Σ ekin suv hajmi" },
-    { title: "Ekin bo‘yicha ulush", text: `${topCrop.label} jami suv rejasining ${fmtDec.format(topCropShare)}% qismini tashkil etadi.`, formula: `${fmtDec.format(topCrop.water_m3 / 1e6)} / ${fmtDec.format(t.planned_water_m3 / 1e6)} × 100` },
+    { title: "Ekin bo‘yicha ulush", text: `${topCrop.label} jami suv rejasining ${fmtDec.format(topCropShare)}% qismini tashkil etadi.`, formula: `${fmtDec.format(topCrop.water_m3 / 1e6)} / ${(t.planned_water_m3 == null ? "—" : fmtDec.format(t.planned_water_m3 / 1e6))} × 100` },
     { title: "Asosiy GMR guruhi", text: `${topGmr.label} guruhida ${fmtInt.format(topGmr.polygons)} poligon va ${fmtDec.format(topGmr.water_m3 / 1e6)} mln m³ suv mavjud.`, formula: "asosiy GMR = max(poligon soni)" },
     { title: "Bonitet bo‘shliqlari", text: `${fmtInt.format(t.bonitet_missing_polygons)} poligonda tuproq boniteti ko‘rsatilmagan.`, formula: "bo‘sh bonitet = NULL yoki bo‘sh matn", tone: t.bonitet_missing_polygons ? "warning" : "" },
     { title: "Juda kichik poligonlar", text: `${fmtInt.format(t.small_polygons_under_01ha)} poligon 0,1 gektardan kichik; dala chegarasi bilan tekshirish tavsiya etiladi.`, formula: "kichik = maydon < 0,1 ga", tone: "warning" },
@@ -1598,7 +1451,12 @@ function renderConclusions() {
     { title: "Taxminiy qisqa muddatli talab", text: weather ? `Ekin Kc va GMR bo‘yicha sizot hissasi taxmini qo‘shilganda 7 kunlik talab ${fmtDec.format(theoreticalWater / 1e6)} mln m³.` : "Ob-havo kelgach hisoblanadi.", formula: `suv = max(ET0×Kc ${fmtDec.format(weightedKc)} − yog‘in − sizot ${fmtDec.format(weightedGroundwaterFactor * 100)}%, 0) × ga × 10`, tone: "warning" },
   ];
   container.innerHTML = conclusions.map((item, index) => `<article class="conclusion-item ${item.tone || ""}"><span class="conclusion-number">XULOSA ${String(index + 1).padStart(2, "0")}</span><h3>${item.title}</h3><p>${item.text}</p><code>${item.formula}</code></article>`).join("");
-  const executiveIndexes = [2, 4, 15, 16];
+  if (t.planned_water_m3 == null) {
+    const rows = [0,1,4,11,12,15,16];
+    const cards = [...container.children];
+    cards.forEach((el,i) => { if (!rows.includes(i)) el.remove(); });
+  }
+  const executiveIndexes = t.planned_water_m3 == null ? [0, 4, 15, 16] : [2, 4, 15, 16];
   executiveContainer.innerHTML = executiveIndexes.map((index) => {
     const item = conclusions[index];
     return `<article class="executive-item ${item.tone || ""}"><span>${String(index + 1).padStart(2, "0")}</span><div><h3>${item.title}</h3><p>${item.text}</p></div></article>`;
@@ -1614,7 +1472,7 @@ function showView(view) {
   document.body.classList.toggle("dashboard-mode", dashboard);
   document.querySelectorAll(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === normalizedView));
   document.querySelector("#page-title").textContent = dashboard ? "Umumiy tahlil" : "Dalalar xaritasi va dala pasporti";
-  document.querySelector("#page-subtitle").textContent = dashboard ? "Suv balansi, ekinlar, real ET, ob-havo va rahbariyat xulosasi" : "Dalani toping, ekin kiriting va suv yo‘lini line chartda kuzating";
+  document.querySelector("#page-subtitle").textContent = dashboard ? "Jarqo‘rg‘on: rasmiy limit, FAO WaPOR, dala va ob-havo ma’lumotlari" : "Dalani toping, ekin kiriting va suv yo‘lini line chartda kuzating";
   document.querySelector("#reset-view").hidden = !mapView;
   if (dashboard) {
     if (dashboardSummary) document.querySelector("#data-status").textContent = `${fmtInt.format(dashboardSummary.totals.polygons)} poligon · tahlil tayyor`;
@@ -2124,18 +1982,17 @@ function initMapPage() {
     });
     map.on("overlayremove", closeLayerControl);
     try {
-      const [response, etResponse, orchardResponse] = await Promise.all([
+      const [response, orchardResponse] = await Promise.all([
         fetch(DATA_URL),
-        fetch(ACTUAL_ET_URL, { cache: "no-store" }),
         fetch(ORCHARD_FIELDS_URL, { cache: "no-store" }),
       ]);
       if (!response.ok) throw new Error(`GeoJSON yuklanmadi: ${response.status}`);
       fullData = await response.json();
       if (!orchardResponse.ok) throw new Error(`Bog‘ konturlari yuklanmadi: ${orchardResponse.status}`);
       applyOrchardInventory(fullData.features, await orchardResponse.json());
-      if (etResponse.ok) applyActualEtData(fullData.features, await etResponse.json());
-      else console.warn(`Real ET ma’lumoti yuklanmadi: ${etResponse.status}`);
-      if (irrigationRules.length) applyStoredCropAssignments(fullData.features);
+
+
+      for (const feature of fullData.features) if (manualCropAssignments[feature.properties.field_id]) applyManualCrop(feature.properties,manualCropAssignments[feature.properties.field_id]);
       renderDistrictCropAssignment(fullData.features);
       buildFieldNetworkIndexes(fullData.features);
       document.querySelector("#map-loading").hidden = true;
@@ -2152,16 +2009,11 @@ function initMapPage() {
 
 async function loadDashboardEtSummary() {
   try {
-    const response = await fetch(ACTUAL_ET_DASHBOARD_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Dashboard real ET: ${response.status}`);
-    actualEtMetadata = await response.json();
-    renderPremiumMonthlyEt();
-    renderPremiumQuality();
-    if (districtBalance) updateWaterBalance();
-  } catch (error) {
-    document.querySelector("#premium-et-note").textContent = "Jarqo‘rg‘on Real ET ma’lumoti berilmagan";
-    console.warn(error);
-  }
+    const response=await fetch(ACTUAL_ET_DASHBOARD_URL,{cache:"no-store"});
+    if(!response.ok) throw new Error("WaPOR yuklanmadi");
+    actualEtMetadata=await response.json();
+  } catch(error) { console.warn(error); }
+  updateWaterBalance();
 }
 
 async function loadSummary() {
@@ -2206,7 +2058,7 @@ loadSummary();
 loadDistrictAnalytics();
 loadDashboardEtSummary();
 loadWeather();
-loadOfficialPeriodWeather();
-loadDistrictBalance();
+
+
 loadOfficialLimit();
-loadIrrigationRules();
+

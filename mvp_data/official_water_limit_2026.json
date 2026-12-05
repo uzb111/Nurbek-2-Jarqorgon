@@ -1,0 +1,98 @@
+{
+  "district": "Jarqo‘rg‘on tumani",
+  "period": {
+    "start": "2026-04-01",
+    "end": "2026-09-30",
+    "label": "2026-yil vegetatsiya davri · 1–4-ilovalar"
+  },
+  "total_limit_m3": 279900530,
+  "monthly_limits": [
+    {
+      "month": "Aprel",
+      "limit_m3": 32188725
+    },
+    {
+      "month": "May",
+      "limit_m3": 36107299
+    },
+    {
+      "month": "Iyun",
+      "limit_m3": 51781185
+    },
+    {
+      "month": "Iyul",
+      "limit_m3": 57659026
+    },
+    {
+      "month": "Avgust",
+      "limit_m3": 58218838
+    },
+    {
+      "month": "Sentabr",
+      "limit_m3": 43384535
+    }
+  ],
+  "annex_totals": [
+    {
+      "annex": 1,
+      "page": 4,
+      "area_ha": 4387.93,
+      "limit_m3": 79667300,
+      "monthly_m3": [
+        9161800,
+        10277100,
+        14738000,
+        16411000,
+        16570400,
+        12348400
+      ]
+    },
+    {
+      "annex": 2,
+      "page": 68,
+      "area_ha": 2383.1,
+      "limit_m3": 22771000,
+      "monthly_m3": [
+        2618665,
+        2937459,
+        4212635,
+        4690826,
+        4736368,
+        3529505
+      ]
+    },
+    {
+      "annex": 3,
+      "page": 75,
+      "area_ha": 8800.8,
+      "limit_m3": 172578230,
+      "monthly_m3": [
+        19846600,
+        22262700,
+        31927000,
+        35551100,
+        35896200,
+        26749600
+      ]
+    },
+    {
+      "annex": 4,
+      "page": 76,
+      "area_ha": 117.8,
+      "limit_m3": 4884000,
+      "monthly_m3": [
+        561660,
+        630040,
+        903550,
+        1006100,
+        1015870,
+        757030
+      ]
+    }
+  ],
+  "source": {
+    "document_id": "VII-17-40-8-112-K/26",
+    "document_url": "https://lex.uz/files/8162431.pdf",
+    "note": "17.04.2026 · 1–4-ilovalar jami. Oylik grafika ilovalardagi o‘n kunlik qatorlardan: jami 279.340 mln m³; mavsumiy limit esa ilovalarning yozilgan jami ustunidan. Asosiy matn aprel–oktabrni tilga oladi, jadvallar aprel–sentabrni beradi."
+  }
+}

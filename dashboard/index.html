@@ -27,7 +27,7 @@
           <div>
             <p class="eyebrow">SMART AGRICULTURE / SURXONDARYO</p>
             <h1 id="page-title">Umumiy tahlil</h1>
-            <p class="page-subtitle" id="page-subtitle">Jarqo‘rg‘on: yer va tuproq, rasmiy limit. Kasbi: Real ET, ekin tavsiyasi va suv balansi uchun tayanch qiymatlar.</p>
+            <p class="page-subtitle" id="page-subtitle">Jarqo‘rg‘on: rasmiy suv limiti, FAO WaPOR va mahalliy dala ma’lumotlari.</p>
           </div>
           <div class="topbar-actions">
             <span class="data-badge" id="data-status">Ma’lumot yuklanmoqda…</span>
@@ -43,14 +43,14 @@
 
           <section class="concept-kpi-grid" aria-label="Tuman asosiy ko‘rsatkichlari">
             <article class="concept-kpi"><span class="concept-kpi-icon water"><svg viewBox="0 0 32 32"><path d="M16 3S7 14 7 20a9 9 0 0 0 18 0C25 14 16 3 16 3Z"/><path d="M11 21a5 5 0 0 0 5 4"/></svg></span><div><p><strong id="premium-limit">—</strong><b>mln m³</b></p><span>Rasmiy suv limiti</span><small>LEX.UZ · BARCHA ISTE’MOLCHILAR</small></div></article>
-            <article class="concept-kpi"><span class="concept-kpi-icon et"><svg viewBox="0 0 32 32"><path d="M16 3S8 13 8 19a8 8 0 0 0 16 0C24 13 16 3 16 3Z"/><path d="M5 27h22M9 23h14"/></svg></span><div><p><strong id="premium-real-et">—</strong><b>mln m³</b></p><span>Real evapotranspiratsiya · Kasbi</span><small id="premium-et-note">GIS ET · FAZOVIY MOSLIK</small></div></article>
-            <article class="concept-kpi"><span class="concept-kpi-icon gauge"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5v11h11"/></svg></span><div><p><strong id="premium-fulfillment">—</strong><b>%</b></p><span>Kasbi ET / Jarqo‘rg‘on limiti</span><small class="positive" id="premium-saving">MA’LUMOT BERILMAGAN</small></div></article>
+            <article class="concept-kpi"><span class="concept-kpi-icon et"><svg viewBox="0 0 32 32"><path d="M16 3S8 13 8 19a8 8 0 0 0 16 0C24 13 16 3 16 3Z"/><path d="M5 27h22M9 23h14"/></svg></span><div><p><strong id="premium-real-et">—</strong><b>mln m³</b></p><span>Evapotranspiratsiya va interceptsiya · WaPOR</span><small id="premium-et-note">GIS ET · FAZOVIY MOSLIK</small></div></article>
+            <article class="concept-kpi"><span class="concept-kpi-icon gauge"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5v11h11"/></svg></span><div><p><strong id="premium-fulfillment">—</strong><b>%</b></p><span>ET / suv limiti</span><small class="positive" id="premium-saving">MA’LUMOT BERILMAGAN</small></div></article>
             <article class="concept-kpi"><span class="concept-kpi-icon field"><svg viewBox="0 0 32 32"><path d="M4 25c7-7 17-8 24-5M4 19c6-5 15-7 24-4M7 28c5-5 12-7 21-5M16 14V5m0 5c-4 0-6-2-7-5 4 0 6 2 7 5Zm0-2c4 0 6-2 7-5-4 0-6 2-7 5Z"/></svg></span><div><p><strong id="premium-area">—</strong><b>ga</b></p><span>Jami tahlil maydoni</span><small class="positive" id="premium-fields">GDB · — DALA</small></div></article>
           </section>
 
           <section class="concept-main-grid">
             <article class="concept-card recommendation-primary-card">
-              <div class="concept-card-head"><div><span class="section-index">01 · OPTIMAL JOYLASHTIRISH</span><h2>Ekin tavsiyasi</h2></div><span>Kasbi ma’lumotlari</span></div>
+              <div class="concept-card-head"><div><span class="section-index">01 · OPTIMAL JOYLASHTIRISH</span><h2>Ekin tavsiyasi</h2></div><span>Mahalliy me’yor talab etiladi</span></div>
               <div class="recommendation-layout"><div class="recommendation-summary"><strong id="district-recommendation-area">—</strong><span>ga: doimiy bog‘ + 6 xil ekin</span><p id="district-recommendation-note">Mahalliy limit va normativ berilmagan.</p></div><div class="recommendation-bars" id="district-recommendation-bars"></div></div>
               <div class="assignment-status"><div><span>Ekin kiritilganlik holati</span><strong id="district-assignment-label">0 / — dala</strong></div><div class="assignment-track"><i id="district-assignment-bar"></i></div><small id="district-assignment-note">Ekinlar boshlang‘ich holatda kiritilmagan; tavsiya xaritada qo‘llangach yangilanadi.</small></div>
             </article>
@@ -70,7 +70,7 @@
               <div class="concept-card-foot quiet-foot"><strong id="premium-crop-count">—</strong><span>SHP boshlang‘ich qatlam</span></div>
             </article>
             <article class="concept-card concept-small-card">
-              <div class="concept-card-head"><div><span class="section-index">04 · SUV ISTE’MOLI</span><h2>Real ET <small>Kasbi · oylik dinamikasi</small></h2></div><span>mln m³</span></div>
+              <div class="concept-card-head"><div><span class="section-index">04 · SUV ISTE’MOLI</span><h2>Real ET <small>WaPOR · oylik dinamikasi</small></h2></div><span>mln m³</span></div>
               <div class="monthly-et-chart" id="premium-monthly-et"><div class="chart-loading">Real ET ma’lumoti berilmagan</div></div>
               <div class="concept-total" id="premium-et-total">Jami: —</div>
             </article>
@@ -119,8 +119,8 @@
               <article class="concept-card intelligence-card water-balance-visual intelligence-water-card">
                 <div class="concept-card-head"><div><span class="section-index">08 · SUV RESURSLARI</span><h2>Suv balansi</h2></div><span>mln m³</span></div>
                 <div class="concept-legend"><span><i class="dash"></i>Rasmiy suv limiti</span><span><i class="line"></i>ET (Real)</span><span><i class="rain"></i>Yog‘ingarchilik</span><span><i class="ground"></i>Sizot suvlari oqimi</span><span><i class="loss"></i>Boshqa yo‘qotishlar</span></div>
-                <div class="concept-water-chart" id="premium-water-chart"><div class="chart-loading">Kasbi ET va Jarqo‘rg‘on limiti taqqoslanmoqda…</div></div>
-                <p class="analytics-note"><strong>Hisob:</strong> Kasbi Real ET ÷ Jarqo‘rg‘on rasmiy limiti × 100. Sug‘orish suvi ssenariysi: limit × 88%; ishlatiladigan suv: shu hajm × 82%. Foiz ikki tuman raqamlarini taqqoslaydi, Jarqo‘rg‘onning haqiqiy suv sarfini ko‘rsatmaydi. <a href="https://lex.uz/pdffile/7538612#page=36">Jarqo‘rg‘on limiti manbasi</a>.</p>
+                <div class="concept-water-chart" id="premium-water-chart"><div class="chart-loading">Jarqo‘rg‘on manbalari yuklanmoqda…</div></div>
+                <p class="analytics-note"><strong>Hisob:</strong> Limit va AETI qamrovi farq qiladi. <a href="https://lex.uz/files/8162431.pdf">2026-yilgi qaror</a> · <a href="https://lex.uz/pdffile/7538612#page=36">2025-yilgi qaror</a> · <a href="../mvp_data/jarqorgon_wapor_aeti.json">Oylik ma’lumot va manbalar</a> · <a href="../mvp_data/jarqorgon_open_stats.json">Ochiq ekin statistikasi</a>.</p>
               </article>
 
               <article class="concept-card intelligence-card infrastructure-card">
@@ -134,7 +134,7 @@
 
           <details class="concept-methodology" hidden aria-hidden="true">
             <summary>Hisoblash metodikasi va ssenariy qiymatlari</summary>
-            <div class="methodology-copy"><p>Quyidagi texnik bloklarda rasmiy limit, berilgan va ishlatilgan suv, real ET, samarali yog‘in hamda sizot suvi formulalari batafsil ko‘rsatiladi.</p></div>
+            <div class="methodology-copy"><p>Quyidagi texnik bloklarda rasmiy limit, berilgan va ishlatilgan suv, WaPOR AETI, samarali yog‘in hamda sizot suvi formulalari batafsil ko‘rsatiladi.</p></div>
           </details>
         </section>
 
@@ -209,9 +209,9 @@
           <section class="balance-input-card">
             <div class="card-heading"><div><span class="eyebrow">KIRISH QIYMATLARI</span><h2>Limit va amaldagi suvni kiriting</h2><p>Rasmiy limit Kengash qaroridan. Amalda berilgan va ishlatilgan suv hajmi taqdim etilmagan.</p></div></div>
             <div class="balance-inputs">
-              <label><span>Umumiy suv limiti</span><input id="input-water-limit" type="number" min="0" step="0.1" /><small id="limit-input-source">mln m³ · rasmiy ma’lumot berilmagan</small></label>
-              <label><span>Amalda berilgan suv</span><input id="input-water-supplied" type="number" min="0" step="0.1" /><small>mln m³ · hozir limitning 88% taxmini</small></label>
-              <label><span>Dalalarda ishlatilgan suv</span><input id="input-water-used" type="number" min="0" step="0.1" /><small>mln m³ · hozir berilgan suvning 82% taxmini</small></label>
+              <label><span>Umumiy suv limiti</span><input id="input-water-limit" type="number" min="0" step="any" /><small id="limit-input-source">mln m³ · rasmiy ma’lumot berilmagan</small></label>
+              <label><span>Amalda berilgan suv</span><input id="input-water-supplied" type="number" min="0" step="any" /><small>mln m³ · rasmiy hajm topilmadi</small></label>
+              <label><span>Dalalarda ishlatilgan suv</span><input id="input-water-used" type="number" min="0" step="any" /><small>mln m³ · rasmiy hajm topilmadi</small></label>
               <button id="balance-reset" class="balance-reset" type="button">Boshlang‘ich qiymatni tiklash</button>
             </div>
           </section>
@@ -238,8 +238,8 @@
               <div class="card-heading"><div><span class="eyebrow">TABIIY MANBALAR VA YO‘QOTISH</span><h2>Suv balansi tarkibi</h2></div></div>
               <div class="balance-facts">
                 <div><span>Tarmoq va dala yo‘qotishi</span><strong id="balance-loss">—</strong><small>berilgan − ishlatilgan</small></div>
-                <div><span>Samarali yog‘in</span><strong id="balance-rain">—</strong><small>Open-Meteo yog‘in × 80%</small></div>
-                <div><span>Sizot suvi hissasi</span><strong id="balance-groundwater">—</strong><small>GMR bo‘yicha taxmin</small></div>
+                <div><span>Mavsumiy yog‘in</span><strong id="balance-rain">—</strong><small>ERA5 · tuman ichidagi nuqta</small></div>
+                <div><span>Sizot suvi hissasi</span><strong id="balance-groundwater">—</strong><small>Haqiqiy hissa topilmadi</small></div>
                 <div><span>Suv defitsiti</span><strong id="balance-deficit">—</strong><small>ET talabi − mavjud suv</small></div>
               </div>
             </article>
@@ -255,10 +255,10 @@
               <h2 id="balance-conclusion">—</h2>
               <div class="balance-equation" id="balance-equation">—</div>
               <ul>
-                <li>Real ET — dala poligonlari bilan fazoviy moslashtirilgan oylik qiymat.</li>
-                <li>Yog‘in — rasmiy limit davriga teng Open-Meteo tarixiy ma’lumoti.</li>
-                <li>Sizot hissasi — GMR guruhi bo‘yicha taxmin.</li>
-                <li>Limit, berilgan va ishlatilgan suv rasmiy ma’lumot bilan almashtiriladi.</li>
+                <li>AETI — FAO WaPOR oylik rastrini dala konturlariga kesib hisoblangan qiymat.</li>
+                <li>Yog‘in — tuman ichidagi bitta nuqta uchun ERA5 modeli; samarali yog‘in emas.</li>
+                <li>Sizot suvi chuqurligi uning ETga qo‘shgan suv hajmini bildirmaydi.</li>
+                <li>Berilgan va ishlatilgan suv ochiq manbada topilmasa bo‘sh qoladi.</li>
               </ul>
               <p class="balance-warning" id="balance-excluded">—</p>
             </article>
@@ -342,6 +342,6 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="./app.js?v=20260730-result1"></script>
+    <script src="./app.js?v=20261205-local1"></script>
   </body>
 </html>

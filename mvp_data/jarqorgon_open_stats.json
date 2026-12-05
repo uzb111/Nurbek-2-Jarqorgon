@@ -1,0 +1,125 @@
+{
+  "district": "Jarqo‘rg‘on",
+  "scope_note": "District-level official statistics; do not substitute for field map crop labels, year-matched yield or local water norms. 2026 boundary changed: https://lex.uz/uz/docs/8525311",
+  "statistics": [
+    {
+      "metric": "Donli ekinlar maydoni",
+      "unit": "ha",
+      "source_url": "https://siat.stat.uz/data/2038/?lang=uz",
+      "verified_positive_rows": {
+        "2015": 10460.0,
+        "2016": 10425.0,
+        "2017": 9999.0,
+        "2018": 9127.0,
+        "2019": 9297.0,
+        "2020": 11812.0,
+        "2021": 9904.0
+      },
+      "published_zero_years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "note": "Only positive rows transcribed as usable here. Zero entries are retained as publisher codes but not interpreted as proof of no cultivation."
+    },
+    {
+      "metric": "Paxta maydoni",
+      "unit": "ha",
+      "source_url": "https://siat.stat.uz/data/2039/?lang=uz",
+      "verified_positive_rows": {
+        "2015": 9930.0,
+        "2016": 9743.0,
+        "2017": 8194.0,
+        "2018": 7084.0,
+        "2019": 7002.0,
+        "2020": 6285.0,
+        "2021": 5734.0
+      },
+      "published_zero_years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "note": "Only positive rows transcribed as usable here. Zero entries are retained as publisher codes but not interpreted as proof of no cultivation."
+    },
+    {
+      "metric": "Sabzavot maydoni",
+      "unit": "ha",
+      "source_url": "https://siat.stat.uz/data/2041/?lang=uz",
+      "verified_positive_rows": {
+        "2015": 940.0,
+        "2016": 1192.0,
+        "2017": 964.0,
+        "2018": 1437.0,
+        "2019": 1366.0,
+        "2020": 1377.0,
+        "2021": 1411.0
+      },
+      "published_zero_years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "note": "Only positive rows transcribed as usable here. Zero entries are retained as publisher codes but not interpreted as proof of no cultivation."
+    },
+    {
+      "metric": "Ozuqa ekinlari maydoni",
+      "unit": "ha",
+      "source_url": "https://siat.stat.uz/data/351/?lang=uz",
+      "verified_positive_rows": {
+        "2015": 354.0,
+        "2016": 386.0,
+        "2017": 318.0,
+        "2018": 418.0,
+        "2019": 428.0,
+        "2020": 461.0,
+        "2021": 497.0
+      },
+      "published_zero_years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "note": "Only positive rows transcribed as usable here. Zero entries are retained as publisher codes but not interpreted as proof of no cultivation."
+    },
+    {
+      "metric": "2026 paxta ekilgan maydon",
+      "unit": "ha",
+      "value": 6200,
+      "source_url": "https://gov.uz/oz/sherobod/news/view/171971",
+      "note": "Agroinspeksiya Jarqo‘rg‘on konteksti, ekilgan maydon; hosil emas."
+    },
+    {
+      "metric": "2025 yanvar–dekabr, qishloq xo‘jaligi mahsulotlari hajmi",
+      "unit": "mlrd so‘m",
+      "value": 3932.9,
+      "source_url": "https://www.surxonstat.uz/uz/matbuot-markazi/qo-mita-yangiliklar/14152-surxondaryo-viloyatida-qishloq-xo-jaligi-mahsulotlari-yetishtirish-hajmi-o-sdi-2"
+    },
+    {
+      "metric": "2026 yanvar–mart, qishloq xo‘jaligi mahsulotlari hajmi",
+      "unit": "mlrd so‘m",
+      "value": 440.3,
+      "source_url": "https://www.surxonstat.uz/uz/matbuot-markazi/qo-mita-yangiliklar/14195-qishloq-xo-jaligi-mahsulotlarini-yetishtirish"
+    }
+  ]
+}

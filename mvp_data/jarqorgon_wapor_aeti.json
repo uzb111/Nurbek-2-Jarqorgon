@@ -1,0 +1,200 @@
+{
+  "source": "FAO WaPOR v3 L1-AETI-M",
+  "source_url": "https://www.fao.org/in-action/remote-sensing-for-water-productivity/wapor-data/en",
+  "support": "Published 9050 Jarqo‘rg‘on field polygons, dissolved union (not the full administrative district). Native grid 0.0029296875°, nominal 300 m; signals may mix adjacent land.",
+  "union_ha": 23024.318,
+  "months": {
+    "2025-04": {
+      "mean_mm": 102.027,
+      "volume_m3": 23491130,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-04.tif"
+    },
+    "2025-05": {
+      "mean_mm": 113.143,
+      "volume_m3": 26050356,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-05.tif"
+    },
+    "2025-06": {
+      "mean_mm": 97.693,
+      "volume_m3": 22493116,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-06.tif"
+    },
+    "2025-07": {
+      "mean_mm": 123.571,
+      "volume_m3": 28451417,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-07.tif"
+    },
+    "2025-08": {
+      "mean_mm": 134.938,
+      "volume_m3": 31068486,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-08.tif"
+    },
+    "2025-09": {
+      "mean_mm": 99.014,
+      "volume_m3": 22797328,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2025-09.tif"
+    },
+    "2026-04": {
+      "mean_mm": 96.855,
+      "volume_m3": 22300287,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-04.tif"
+    },
+    "2026-05": {
+      "mean_mm": 111.891,
+      "volume_m3": 25762084,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-05.tif"
+    },
+    "2026-06": {
+      "mean_mm": 94.626,
+      "volume_m3": 21786912,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-06.tif"
+    },
+    "2026-07": {
+      "mean_mm": 137.057,
+      "volume_m3": 31556517,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-07.tif"
+    },
+    "2026-08": {
+      "mean_mm": 149.024,
+      "volume_m3": 34311806,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-08.tif"
+    },
+    "2026-09": {
+      "mean_mm": 111.316,
+      "volume_m3": 25629693,
+      "valid_ha": 23024.318,
+      "coverage_pct": 100.0,
+      "valid_cells": 5266,
+      "raster_url": "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAPSET/L1-AETI-M/WAPOR-3.L1-AETI-M.2026-09.tif"
+    }
+  },
+  "weather": {
+    "2025": {
+      "rain_mm": 21.0,
+      "et0_mm": 1377.99,
+      "monthly": {
+        "4": {
+          "rain_mm": 18.6,
+          "et0_mm": 184.31,
+          "mean_temp_c": 24.487
+        },
+        "5": {
+          "rain_mm": 1.4,
+          "et0_mm": 241.29,
+          "mean_temp_c": 29.91
+        },
+        "6": {
+          "rain_mm": 0.9,
+          "et0_mm": 253.24,
+          "mean_temp_c": 31.827
+        },
+        "7": {
+          "rain_mm": 0.0,
+          "et0_mm": 280.86,
+          "mean_temp_c": 34.397
+        },
+        "8": {
+          "rain_mm": 0.0,
+          "et0_mm": 242.94,
+          "mean_temp_c": 31.635
+        },
+        "9": {
+          "rain_mm": 0.1,
+          "et0_mm": 175.35,
+          "mean_temp_c": 26.883
+        }
+      },
+      "days": 183,
+      "requested_point": [
+        37.5532,
+        67.44876
+      ],
+      "grid_point": [
+        37.5,
+        67.5
+      ],
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.5532&longitude=67.44876&start_date=2025-04-01&end_date=2025-09-30&daily=precipitation_sum,et0_fao_evapotranspiration,temperature_2m_mean&timezone=Asia%2FTashkent&models=era5",
+      "source": "Open-Meteo ERA5 local point; modeled weather, not district zonal mean, effective rainfall or AETI."
+    },
+    "2026": {
+      "rain_mm": 66.3,
+      "et0_mm": 1296.58,
+      "monthly": {
+        "4": {
+          "rain_mm": 35.4,
+          "et0_mm": 154.74,
+          "mean_temp_c": 22.063
+        },
+        "5": {
+          "rain_mm": 29.7,
+          "et0_mm": 222.41,
+          "mean_temp_c": 28.042
+        },
+        "6": {
+          "rain_mm": 0.8,
+          "et0_mm": 240.88,
+          "mean_temp_c": 32.33
+        },
+        "7": {
+          "rain_mm": 0.4,
+          "et0_mm": 264.01,
+          "mean_temp_c": 34.21
+        },
+        "8": {
+          "rain_mm": 0.0,
+          "et0_mm": 240.24,
+          "mean_temp_c": 33.129
+        },
+        "9": {
+          "rain_mm": 0.0,
+          "et0_mm": 174.3,
+          "mean_temp_c": 27.313
+        }
+      },
+      "days": 183,
+      "requested_point": [
+        37.5532,
+        67.44876
+      ],
+      "grid_point": [
+        37.5,
+        67.5
+      ],
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.5532&longitude=67.44876&start_date=2026-04-01&end_date=2026-09-30&daily=precipitation_sum,et0_fao_evapotranspiration,temperature_2m_mean&timezone=Asia%2FTashkent&models=era5",
+      "source": "Open-Meteo ERA5 local point; modeled weather, not district zonal mean, effective rainfall or AETI."
+    }
+  }
+}

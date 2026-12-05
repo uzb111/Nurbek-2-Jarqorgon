@@ -263,75 +263,9 @@
     "groundwater_stations": 78
   },
   "recommendation": {
-    "method": "bog‘ suvi birinchi; qolgan maydonda 45% suv + 30% bonitet + 15% mexanik tarkib + 10% ob-havo; paxta+bug‘doy 80–85%, dala ≥5 ga",
-    "total_fields": 10710,
-    "total_area_ha": 61922.12425175663,
-    "cultivable_area_ha": 60165.33119320868,
-    "orchard_priority": {
-      "fields": 643,
-      "area_ha": 1756.8,
-      "water_need_m3": 9657455,
-      "remaining_official_limit_m3": 297832545
-    },
-    "crops": [
-      {
-        "group": "orchard",
-        "label": "Bog‘ · doimiy",
-        "fields": 643,
-        "area_ha": 1756.8,
-        "color": "#0b6338",
-        "share_pct": 2.84
-      },
-      {
-        "group": "winter_grain",
-        "label": "Bug‘doy",
-        "fields": 2090,
-        "area_ha": 26721.3,
-        "color": "#00a3ff",
-        "share_pct": 43.15
-      },
-      {
-        "group": "cotton",
-        "label": "Paxta",
-        "fields": 1871,
-        "area_ha": 21954.7,
-        "color": "#00c96b",
-        "share_pct": 35.46
-      },
-      {
-        "group": "maize",
-        "label": "Makkajo‘xori",
-        "fields": 5958,
-        "area_ha": 10697.8,
-        "color": "#ffd000",
-        "share_pct": 17.28
-      },
-      {
-        "group": "melons",
-        "label": "Poliz",
-        "fields": 137,
-        "area_ha": 775.6,
-        "color": "#ff8a00",
-        "share_pct": 1.25
-      },
-      {
-        "group": "vegetables",
-        "label": "Sabzavot",
-        "fields": 3,
-        "area_ha": 11,
-        "color": "#ff3d71",
-        "share_pct": 0.02
-      },
-      {
-        "group": "alfalfa",
-        "label": "Beda",
-        "fields": 8,
-        "area_ha": 5,
-        "color": "#7c62cc",
-        "share_pct": 0.01
-      }
-    ],
-    "reference_district": "Kasbi"
+    "total_area_ha": null,
+    "crops": [],
+    "status": "Mahalliy sug‘orish me’yorlari va suv hisobi topilmadi."
   },
   "crop_assignment": {
     "assigned_fields": 3292,
