@@ -1,0 +1,313 @@
+#premium-water-chart,
+#season-weather-chart {
+  display: block;
+  min-width: 0;
+  min-height: auto;
+  padding: 0;
+}
+
+.agro-trend {
+  --series-a: #087c67;
+  --series-b: #3864ac;
+  --chart-ink: #193c33;
+  --chart-muted: #50645c;
+  --chart-rule: #dce7e2;
+  --chart-tint: #edf5f1;
+  --plot-height: clamp(7.5rem, 15vw, 11.6rem);
+  --month-height: 1.85rem;
+  min-width: 0;
+  color: var(--chart-ink);
+  font-size: 0.77rem;
+}
+
+.agro-trend--weather {
+  --series-a: #3864ac;
+  --series-b: #a26519;
+  --plot-height: clamp(7rem, 13vw, 9.5rem);
+}
+
+.agro-trend__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.1rem;
+  margin: 0 0 0.7rem;
+  color: var(--chart-muted);
+  font-weight: 600;
+}
+
+.agro-trend__legend > span,
+.agro-trend__detail-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.agro-trend__legend i,
+.agro-trend__detail-value i {
+  flex: 0 0 auto;
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 30%;
+  background: var(--series-a);
+}
+
+.agro-trend__legend span:nth-child(2) i,
+.agro-trend__detail-value:nth-of-type(2) i {
+  background: var(--series-b);
+}
+
+.agro-trend__unit {
+  margin-inline-start: auto;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--chart-rule);
+  border-radius: 1rem;
+  white-space: nowrap;
+  font-size: 0.7rem;
+}
+
+.agro-trend__plot {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: start;
+  margin-top: 0.65rem;
+}
+
+.agro-trend__axis,
+.agro-trend__grid {
+  position: relative;
+  height: var(--plot-height);
+}
+
+.agro-trend__axis {
+  min-width: 1.65rem;
+  color: var(--chart-muted);
+  font-size: 0.67rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.agro-trend__axis span {
+  position: absolute;
+  right: 0;
+  bottom: var(--tick);
+  transform: translateY(50%);
+}
+
+.agro-trend__graph {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1px, 0.7vw, 9px);
+  isolation: isolate;
+}
+
+.agro-trend__grid {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.agro-trend__grid span {
+  position: absolute;
+  inset: auto 0 var(--tick);
+  border-top: 1px dashed var(--chart-rule);
+}
+
+.agro-trend__grid span:last-child {
+  border-top-style: solid;
+  border-top-color: #b8ccc2;
+}
+
+.agro-trend__month {
+  display: grid;
+  grid-template-rows: var(--plot-height) var(--month-height);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.52rem;
+  color: var(--chart-muted);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline-offset: 2px;
+}
+
+.agro-trend__month[aria-pressed="true"],
+.agro-trend__month:hover {
+  color: var(--chart-ink);
+  background: rgba(8, 124, 103, 0.075);
+}
+
+.agro-trend__month:focus-visible,
+.agro-trend__table summary:focus-visible {
+  outline: 2px solid #0c6c59;
+}
+
+.agro-trend__bars {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: clamp(2px, 0.45vw, 7px);
+  min-width: 0;
+}
+
+.agro-trend__bar {
+  width: clamp(5px, 24%, 25px);
+  height: var(--bar-height);
+  border-radius: 0.27rem 0.27rem 0.06rem 0.06rem;
+  background: var(--series-a);
+  opacity: 0.86;
+}
+
+.agro-trend__bar:nth-child(2) {
+  background: var(--series-b);
+}
+
+.agro-trend__month[aria-pressed="true"] .agro-trend__bar,
+.agro-trend__month:hover .agro-trend__bar {
+  opacity: 1;
+}
+
+.agro-trend__bar.is-zero {
+  height: 2px;
+}
+
+.agro-trend__bar.is-missing {
+  visibility: hidden;
+}
+
+.agro-trend__month-name {
+  align-self: center;
+  justify-self: center;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.agro-trend__detail {
+  display: grid;
+  grid-template-columns: minmax(3.3rem, 0.45fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  min-height: 2.95rem;
+  padding: 0.55rem 0.75rem;
+  margin-top: 0.55rem;
+  border: 1px solid var(--chart-rule);
+  border-radius: 0.65rem;
+  background: var(--chart-tint);
+}
+
+.agro-trend__detail-month {
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
+}
+
+.agro-trend__detail-value {
+  align-items: flex-start;
+  color: var(--chart-muted);
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
+.agro-trend__detail-value i {
+  margin-top: 0.23rem;
+}
+
+.agro-trend__detail-value b {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--chart-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.agro-trend__note,
+.agro-trend__empty {
+  color: var(--chart-muted, #50645c);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.agro-trend__note {
+  margin: 0.72rem 0 0;
+}
+
+.agro-trend__note a {
+  color: #166550;
+  text-underline-offset: 0.16em;
+}
+
+.agro-trend__empty {
+  margin: 0;
+  padding: 1.1rem 0.85rem;
+  border: 1px dashed #c8d7ce;
+  border-radius: 0.65rem;
+}
+
+.agro-trend__table {
+  margin: 0.65rem 0 0;
+  border-top: 1px solid var(--chart-rule);
+}
+
+.agro-trend__table summary {
+  width: fit-content;
+  padding: 0.52rem 0 0;
+  color: #155e4d;
+  font-weight: 650;
+  cursor: pointer;
+  outline-offset: 0.16rem;
+}
+
+.agro-trend__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.agro-trend__table caption {
+  padding: 0.6rem 0 0.35rem;
+  color: var(--chart-muted);
+  text-align: left;
+}
+
+.agro-trend__table th,
+.agro-trend__table td {
+  padding: 0.35rem 0.3rem;
+  border-bottom: 1px solid var(--chart-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.agro-trend__table thead {
+  background: var(--chart-tint);
+}
+
+@media (max-width: 600px) {
+  .agro-trend__detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agro-trend__detail-month {
+    grid-column: 1 / -1;
+  }
+
+  .agro-trend__legend {
+    gap: 0.35rem 0.7rem;
+  }
+
+  .agro-trend__month-name {
+    font-size: 0.68rem;
+  }
+}
+
+@media print {
+  .agro-trend {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

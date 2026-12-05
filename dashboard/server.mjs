@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".geojson": "application/geo+json; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".png": "image/png" };
-const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=37.5532&longitude=67.44876&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code,soil_moisture_3_to_9cm&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,et0_fao_evapotranspiration&timezone=Asia%2FTashkent&forecast_days=7";
+const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=37.5532&longitude=67.44876&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code,soil_moisture_3_to_9cm&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,weather_code,wind_speed_10m_max,precipitation_sum,et0_fao_evapotranspiration&timezone=Asia%2FTashkent&forecast_days=7";
 const server = http.createServer((request, response) => {
   const requestPath = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
   if (requestPath === "/api/open-meteo") {
-    fetch(weatherUrl)
+    fetch(weatherUrl, { signal: AbortSignal.timeout(7000) })
       .then(async (upstream) => {
         if (!upstream.ok) throw new Error(`Open-Meteo ${upstream.status}`);
         const body = await upstream.text();
